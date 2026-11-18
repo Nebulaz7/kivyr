@@ -1,0 +1,10 @@
+packages:
+  - "app"
+  - "api"
+  - "packages/*"
+
+# Carried over verbatim from app/pnpm-workspace.yaml when app joined the
+# workspace: pnpm reads these build-script approvals from the workspace root.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

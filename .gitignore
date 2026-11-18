@@ -1,0 +1,30 @@
+# secrets — never commit. Keep the pattern narrow so real config files
+# (package.json, tsconfig.json) are never silently ignored.
+truemarkets-org-api-key-*.json
+signer-key*.json
+users.json
+.secrets/
+.env
+.env.*
+!.env.example
+
+# local probe artifacts
+assets-*.json
+bbo-probe.txt
+.cache/
+
+# deps / build
+node_modules/
+.next/
+dist/
+build/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# os
+.DS_Store
+Thumbs.db

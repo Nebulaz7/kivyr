@@ -1,0 +1,15 @@
+{
+  "name": "@kivyr/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "assets:sync": "node scripts/sync-assets.ts",
+    "gateway:verify": "node scripts/verify-gateway.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5"
+  }
+}
