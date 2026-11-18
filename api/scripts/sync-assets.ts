@@ -28,7 +28,7 @@ async function main(): Promise<void> {
   console.log(`catalog: ${sorted.length} assets`);
   console.log(`  live-tradeable : ${live.length}`);
   console.log(`  paper-only     : ${sorted.length - live.length}`);
-  console.log(`  beta           : ${beta.length} (${countBy(sorted, (a) => a.type === "perp")} perp, ${countBy(sorted, (a) => a.assetClass === "stock")} stock)`);
+  console.log(`  beta           : ${beta.length} (${countBy(sorted, (a) => a.betaReason === "perp")} perp, ${countBy(sorted, (a) => a.betaReason === "memecoin")} memecoin)`);
   console.log(`  limit orders   : ${limitCapable.length}`);
   console.log(`  by venue       : ${formatCounts(sorted, (a) => a.venue)}`);
 

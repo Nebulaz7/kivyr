@@ -19,6 +19,9 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+# pnpm is the only package manager here; an npm lockfile is a mistake.
+package-lock.json
+yarn.lock
 
 # logs
 *.log

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "node --test src/gateway/assets.test.ts src/gateway/signer.test.ts",
     "assets:sync": "node scripts/sync-assets.ts",
     "gateway:verify": "node scripts/verify-gateway.ts"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@types/node": "^22.20.5",
     "typescript": "^5"
   }
 }

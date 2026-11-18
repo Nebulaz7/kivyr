@@ -230,16 +230,16 @@ Rules:
 Dates assume today is Tue Nov 17. Registration closes in about 12 days, so confirm the real submission deadline on the hackathon Schedule tab and treat it as the hard stop.
 
 ### Day 0 (tonight, Nov 17): setup, 2 to 3 hours
-- [ ] Create monorepo, shared package, `AGENTS.md` for your coding agent
-- [ ] Reserve npm name `kivyr`, GitHub repo, domain
+- [x] Create monorepo, shared package, `AGENTS.md` for your coding agent
+- [x] Reserve npm name `kivyr`, GitHub repo, domain
 - [ ] Create Supabase project, Railway project, Vercel project
-- [ ] Sign up on the True Markets dashboard, create an org API key and signer key
+- [x] Sign up on the True Markets dashboard, create an org API key and signer key
 - [ ] Ask in their Discord: fees, sandbox, funding path, perps and memecoin support, rate limits, market data access
 
 ### Day 1 (Nov 18): de-risk Gateway and lay the foundation
-- [ ] Run the Gateway quickstart. Create a user, fund, place one real $2 to $5 trade end to end
-- [ ] Fetch the asset catalog and fill the `assets` table, set `live_supported` and `beta`
-- [ ] Find the price source (True Markets market data if available) and map symbols to `gateway_asset_id`
+- [x] Run the Gateway quickstart. Create a user, fund, place one real $2 to $5 trade end to end
+- [x] Fetch the asset catalog and fill the `assets` table, set `live_supported` and `beta`
+- [x] Find the price source (True Markets market data if available) and map symbols to `gateway_asset_id`
 - [ ] Write the full SQL schema, RLS policies, migrations
 - [ ] Supabase Auth in the web app (sign in, sign up)
 - [ ] Wrap Gateway in a typed client inside `apps/api` with token caching

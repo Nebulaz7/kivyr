@@ -43,26 +43,30 @@ export function loadOrCreateSigner(): { signer: Signer; created: boolean; path: 
     };
   }
 
-  const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-  const jwk = privateKey.export({ format: "jwk" }) as { d: string };
-  const scalar = Buffer.from(jwk.d, "base64url");
-  if (scalar.length !== 32) {
-    throw new Error(`unexpected P-256 private scalar length: ${scalar.length}`);
-  }
-
+  const signer = generateSignerKeyPair();
   const file: SignerKeyFile = {
-    signer_public_key: compressedPublicKeyHex(scalar),
-    signer_private_key: scalar.toString("hex"),
+    signer_public_key: signer.publicKeyHex,
+    signer_private_key: signer.privateKeyHex,
   };
 
   mkdirSync(SECRETS_DIR, { recursive: true, mode: 0o700 });
   writeFileSync(SIGNER_KEY_PATH, JSON.stringify(file, null, 2));
   chmodSync(SIGNER_KEY_PATH, 0o600);
 
+  return { signer, created: true, path: SIGNER_KEY_PATH };
+}
+
+/** A fresh P-256 signer key, in the shape the signer key file stores. */
+export function generateSignerKeyPair(): Signer {
+  const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+  const jwk = privateKey.export({ format: "jwk" }) as { d: string };
+  const scalar = Buffer.from(jwk.d, "base64url");
+  if (scalar.length !== 32) {
+    throw new Error(`unexpected P-256 private scalar length: ${scalar.length}`);
+  }
   return {
-    signer: { publicKeyHex: file.signer_public_key, privateKeyHex: file.signer_private_key },
-    created: true,
-    path: SIGNER_KEY_PATH,
+    publicKeyHex: compressedPublicKeyHex(scalar),
+    privateKeyHex: scalar.toString("hex"),
   };
 }
 

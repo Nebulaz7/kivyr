@@ -48,8 +48,13 @@ export interface Asset {
   orderTypes: string[];
   /** True when a user can place a live order for this asset. */
   liveSupported: boolean;
-  /** Advisory label only. Beta assets can still be live-tradeable. */
+  /**
+   * Advisory label only: perps and memecoins. Beta assets can still be
+   * live-tradeable; the tag says "support here is partial", not "disabled".
+   */
   beta: boolean;
+  /** Why `beta` is set, for the tag text. Null when not beta. */
+  betaReason: "perp" | "memecoin" | null;
   slug: string | null;
   iconUrl: string | null;
 }
@@ -103,13 +108,60 @@ export function normalize(raw: RawAsset): Asset {
     // Users can only trade assets whose venue is defi, and only when the asset
     // is tradeable and not sell-only. Everything else is paper-only in Kivyr.
     liveSupported: venue === "defi" && tradeable && isActive && status === "active",
-    // Beta is advisory, not a gate: perps and tokenized stocks are live-capable
-    // but carry more risk, so the UI labels them and the plan calls it out.
-    beta: type === "perp" || assetClass === "stock",
+    // Beta is advisory, not a gate. The catalog has no "memecoin" flag, so this
+    // is a heuristic (see looksLikeMemecoin); it is deliberately narrow and
+    // errs toward not labelling something Beta.
+    ...betaFor(raw, type),
     slug: raw.slug ?? null,
     iconUrl: raw.icon ?? null,
   };
 }
+
+function betaFor(
+  raw: RawAsset,
+  type: AssetType,
+): { beta: boolean; betaReason: "perp" | "memecoin" | null } {
+  if (type === "perp") return { beta: true, betaReason: "perp" };
+  if (looksLikeMemecoin(raw)) return { beta: true, betaReason: "memecoin" };
+  return { beta: false, betaReason: null };
+}
+
+/**
+ * Memecoin detection, such as it is.
+ *
+ * The catalog carries no "memecoin" flag, so this combines two cheap signals:
+ *
+ *   1. a pump.fun launch, which is a Solana mint address ending in "pump"
+ *   2. a symbol on the well-known list below
+ *
+ * That catches most of what a user would call a memecoin and misses long-tail
+ * ones, which is the safer direction: a mislabelled blue chip is worse than an
+ * unlabelled joke token. Replacing this with a real column on the asset row is
+ * the right fix once the data exists.
+ */
+function looksLikeMemecoin(raw: RawAsset): boolean {
+  if (raw.chain === "solana" && raw.address?.toLowerCase().endsWith("pump")) {
+    return true;
+  }
+  return KNOWN_MEMECOINS.has(raw.symbol.toUpperCase());
+}
+
+const KNOWN_MEMECOINS = new Set([
+  "DOGE",
+  "SHIB",
+  "PEPE",
+  "BONK",
+  "WIF",
+  "FLOKI",
+  "TRUMP",
+  "FARTCOIN",
+  "POPCAT",
+  "PNUT",
+  "MOODENG",
+  "GOAT",
+  "MOG",
+  "BRETT",
+]);
 
 export function supportsLimit(asset: Asset): boolean {
   return asset.orderTypes.includes("limit");

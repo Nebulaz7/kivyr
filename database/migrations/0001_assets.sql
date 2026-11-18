@@ -32,7 +32,7 @@ create table if not exists public.assets (
 
   -- Derived at sync time, never hand-edited:
   -- live_supported = venue='defi' and tradeable and is_active and status='active'
-  -- beta           = type='perp' or asset_class='stock'
+  -- beta           = type='perp' or memecoin (heuristic, see api/src/gateway/assets.ts)
   live_supported boolean not null default false,
   beta boolean not null default false,
 
