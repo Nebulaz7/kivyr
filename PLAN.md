@@ -346,3 +346,7 @@ If the market data feed is unavailable or limited, fall back to a public price s
 - Give it one scoped task at a time with exit criteria from the day plan.
 - Have it write tests for the paper engine before the UI exists. That math has to be right.
 - Review every diff that touches signing, guardrails, or RLS yourself.
+
+# Resources
+
+https://docs.truemarkets.co/gateway
