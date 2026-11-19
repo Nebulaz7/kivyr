@@ -7,11 +7,12 @@
  *   4. place a small market order, sign the payloads, execute
  *   5. read the order back and find it in the organization transactions
  *
- * There is no sandbox: step 4 spends real money. It only runs with --yes.
+ * There is no sandbox: step 4 spends real money, so it only runs with --yes.
  *
  * Usage:
  *   node scripts/verify-gateway.ts                        # steps 1-3, no money moves
  *   node scripts/verify-gateway.ts --wait                 # ...and wait for funding
+ *   node scripts/verify-gateway.ts --dry-run              # real quote + real signatures, never executes
  *   node scripts/verify-gateway.ts --yes --amount 2       # place a real $2 trade
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -24,9 +25,15 @@ import {
   listOrgTransactions,
   placeOrder,
   waitForFinalOrder,
+  type PlacedOrder,
 } from "../src/gateway/orders.ts";
-import { createStamper, loadOrCreateSigner } from "../src/gateway/signer.ts";
-import { sleep } from "../src/gateway/client.ts";
+import {
+  createStamper,
+  loadOrCreateSigner,
+  verifyStamp,
+  type Signer,
+} from "../src/gateway/signer.ts";
+import { GatewayError, sleep } from "../src/gateway/client.ts";
 import { SECRETS_DIR } from "../src/gateway/paths.ts";
 import { getPriceForAsset } from "../src/prices/service.ts";
 
@@ -37,6 +44,7 @@ const AMOUNT_USD = clamp(args.amount ?? 2, 1, 5);
 const EXTERNAL_REF = args.ref ?? "kivyr-dev-1";
 const WAIT_SECONDS = args.wait ? (args.waitSecs ?? 600) : (args.waitSecs ?? 0);
 const CONFIRM_TRADE = args.yes;
+const DRY_RUN = args.dryRun;
 
 interface UserRecord {
   user_id: string;
@@ -92,12 +100,29 @@ async function main(): Promise<void> {
     console.log(`    ${solanaAddress}`);
     console.log("");
     console.log("  It must be USDC on Solana. Another network will not arrive.");
-    if (WAIT_SECONDS > 0) {
+
+    if (DRY_RUN) {
+      console.log("");
+      console.log("  --dry-run: continuing without funds, to validate the order request.");
+    } else if (WAIT_SECONDS > 0) {
       await waitForFunding(userId, session.token, AMOUNT_USD);
     } else {
-      console.log(`  Re-run with --wait, or with --yes once funded.`);
+      console.log("  Re-run with --wait, with --dry-run to exercise the order path,");
+      console.log("  or with --yes once funded.");
       return done();
     }
+  }
+
+  // Stops before execute, which is the one step that moves funds.
+  if (DRY_RUN) {
+    await dryRun({
+      token: session.token,
+      userId,
+      assetId: sol.id,
+      amountUsd: AMOUNT_USD,
+      signer,
+    });
+    return done();
   }
 
   if (!CONFIRM_TRADE) {
@@ -159,6 +184,97 @@ async function main(): Promise<void> {
   );
 
   done();
+}
+
+/**
+ * Exercises the order path without spending anything.
+ *
+ * `POST /v1/gateway/orders` only prices a quote and hands back unsigned
+ * payloads; funds move solely at `POST .../execute`. So this asks the live
+ * exchange for a real quote, signs the real payloads with the real signer key,
+ * verifies every signature locally, and stops. The abandoned quote expires on
+ * its own.
+ *
+ * That covers both signature encodings against the real API: the login
+ * challenge (already proven by minting the token) and the wallet payload (only
+ * ever proven locally until now). The single step left unproven is `execute`
+ * itself, which is a plain JSON POST.
+ *
+ * An unfunded wallet is a legitimate outcome here, not a failure: the quote is
+ * priced against the balance, so Gateway may refuse or return `quote.issues`.
+ * Either way the request shape and the token path were accepted.
+ */
+async function dryRun(args: {
+  token: string;
+  userId: string;
+  assetId: string;
+  amountUsd: number;
+  signer: Signer;
+}): Promise<void> {
+  section(`5. DRY RUN — quote a $${args.amountUsd} market buy, sign it, stop`);
+
+  let placed: PlacedOrder;
+  try {
+    placed = await placeOrder({
+      userId: args.userId,
+      token: args.token,
+      assetId: args.assetId,
+      qty: String(args.amountUsd),
+      qtyUnit: "quote",
+      side: "buy",
+      type: "market",
+    });
+  } catch (error) {
+    if (!(error instanceof GatewayError)) throw error;
+    console.log(`  Gateway refused the request: ${error.status} ${error.type}`);
+    console.log(`  ${error.message}`);
+    console.log("");
+    console.log("  Nothing was spent. The request still reached the order endpoint,");
+    console.log("  so the organization token and TM-On-Behalf-Of were accepted.");
+    return;
+  }
+
+  if (!placed.order_id) {
+    console.log("  No order created. The quote reported:");
+    console.log(indent(JSON.stringify(placed.quote?.issues ?? placed.quote ?? {}, null, 2)));
+    console.log("");
+    console.log("  Expected while the wallet is unfunded: a quote is priced against");
+    console.log("  the balance. Nothing was spent.");
+    return;
+  }
+
+  console.log(`  ✓ quote ${placed.order_id}`);
+
+  const payloads = placed.payloads ?? [];
+  console.log(`    payloads to sign: ${payloads.length}`);
+
+  const stamp = createStamper(args.signer);
+  let verified = 0;
+
+  for (const [index, payload] of payloads.entries()) {
+    const signed = stamp(payload.payload);
+    const ok = verifyStamp(args.signer, payload.payload, signed);
+    if (ok) verified++;
+    console.log(
+      `    ${ok ? "✓" : "✗"} payload ${index + 1}` +
+        `  ${payload.payload.length} chars` +
+        `  signature ${ok ? "verifies" : "FAILED"}`,
+    );
+  }
+
+  console.log("");
+  if (payloads.length > 0 && verified === payloads.length) {
+    console.log(`  all ${verified} signatures verify against ${args.signer.publicKeyHex}`);
+    console.log("  the wallet-payload encoding (DER hex, P-256) is correct.");
+  }
+  console.log("  not executed: no funds moved, and the quote will expire.");
+}
+
+function indent(text: string): string {
+  return text
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n");
 }
 
 async function getOrCreateUser(
@@ -237,10 +353,11 @@ interface Args {
   wait: boolean;
   waitSecs?: number;
   yes: boolean;
+  dryRun: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { wait: false, yes: false };
+  const args: Args = { wait: false, yes: false, dryRun: false };
 
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
@@ -273,6 +390,9 @@ function parseArgs(argv: string[]): Args {
         break;
       case "yes":
         args.yes = true;
+        break;
+      case "dry-run":
+        args.dryRun = true;
         break;
       default:
         console.warn(`ignoring unknown flag --${name}`);

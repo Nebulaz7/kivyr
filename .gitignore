@@ -8,6 +8,9 @@ users.json
 .env.*
 !.env.example
 
+# generated: node database/bundle.mjs
+database/apply-all.sql
+
 # local probe artifacts
 assets-*.json
 bbo-probe.txt

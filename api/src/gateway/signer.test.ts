@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createECDH, createPublicKey, verify } from "node:crypto";
-import { createStamper, generateSignerKeyPair, signChallenge } from "./signer.ts";
+import { createStamper, generateSignerKeyPair, signChallenge, verifyStamp } from "./signer.ts";
 
 /**
  * Rebuilds the public key from the private scalar so the test can verify a
@@ -108,6 +108,21 @@ test("the challenge signature verifies and binds both key id and timestamp", () 
     false,
     "the timestamp must be covered by the signature",
   );
+});
+
+test("verifyStamp accepts a genuine stamp and rejects a tampered or foreign one", () => {
+  const signer = generateSignerKeyPair();
+  const payload = '{"tx":"abc"}';
+  const stamp = createStamper(signer)(payload);
+
+  assert.equal(verifyStamp(signer, payload, stamp), true);
+  assert.equal(verifyStamp(signer, `${payload} `, stamp), false, "bytes must match exactly");
+  assert.equal(
+    verifyStamp(generateSignerKeyPair(), payload, stamp),
+    false,
+    "a stamp from another key must not verify",
+  );
+  assert.equal(verifyStamp(signer, payload, "not-a-stamp"), false);
 });
 
 function privateKeyJwk(privateKeyHex: string) {

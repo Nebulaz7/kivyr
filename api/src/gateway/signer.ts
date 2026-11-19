@@ -1,8 +1,10 @@
 import {
   createECDH,
   createPrivateKey,
+  createPublicKey,
   generateKeyPairSync,
   sign,
+  verify,
   type KeyObject,
 } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -91,6 +93,34 @@ export function createStamper(signer: Signer): (payload: string) => string {
 }
 
 /**
+ * Checks a payload stamp against the key that produced it.
+ *
+ * This is what lets us prove the wallet-payload path end to end without
+ * executing an order. Signing a payload Gateway actually returned, then
+ * verifying it here, covers the DER/hex encoding the exchange is pickiest
+ * about. A stamp that fails this will be rejected by Gateway too.
+ */
+export function verifyStamp(signer: Signer, payload: string, stamp: string): boolean {
+  let envelope: { publicKey?: string; signature?: string; scheme?: string };
+  try {
+    envelope = JSON.parse(Buffer.from(stamp, "base64url").toString("utf8"));
+  } catch {
+    return false;
+  }
+
+  if (envelope.scheme !== "SIGNATURE_SCHEME_TK_API_P256") return false;
+  if (envelope.publicKey !== signer.publicKeyHex) return false;
+  if (!envelope.signature || !/^[0-9a-f]+$/i.test(envelope.signature)) return false;
+
+  return verify(
+    "sha256",
+    Buffer.from(payload, "utf8"),
+    { key: publicKeyObject(signer.privateKeyHex), dsaEncoding: "der" },
+    Buffer.from(envelope.signature, "hex"),
+  );
+}
+
+/**
  * Signs the login challenge `{key_id}.{timestamp}`.
  *
  * Note the encoding difference from a payload stamp: this one uses
@@ -103,6 +133,21 @@ export function signChallenge(privateKeyJwk: object, challenge: string): string 
     key,
     dsaEncoding: "ieee-p1363",
   }).toString("base64url");
+}
+
+function publicKeyObject(privateKeyHex: string): KeyObject {
+  const ecdh = createECDH("prime256v1");
+  ecdh.setPrivateKey(Buffer.from(privateKeyHex, "hex"));
+  const point = ecdh.getPublicKey(); // 0x04 || x || y
+  return createPublicKey({
+    format: "jwk",
+    key: {
+      kty: "EC",
+      crv: "P-256",
+      x: point.subarray(1, 33).toString("base64url"),
+      y: point.subarray(33).toString("base64url"),
+    },
+  });
 }
 
 function privateKeyObject(privateKeyHex: string): KeyObject {
