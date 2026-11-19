@@ -1,0 +1,21 @@
+{
+  "name": "@kivyr/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure paper-trading math. No I/O, no database, no network.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5"
+  }
+}

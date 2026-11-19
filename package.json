@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.4.2",
   "scripts": {
     "dev:web": "pnpm --filter app dev",
+    "test:engine": "pnpm --filter @kivyr/engine test",
     "typecheck": "pnpm -r typecheck",
     "assets:sync": "pnpm --filter @kivyr/api assets:sync",
     "gateway:verify": "pnpm --filter @kivyr/api gateway:verify"

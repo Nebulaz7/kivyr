@@ -107,6 +107,13 @@ async function probe(
   }
 
   if (!response.ok) {
+    // `authenticated` holds the grant, `anon` does not: the migrations revoke
+    // every privilege from anon, so PostgREST refuses outright instead of
+    // returning an RLS-filtered empty list. Both outcomes mean no data leaked.
+    const refused = response.status === 401 || response.status === 403;
+    if (expectation === "user" && refused) {
+      return { table, state: "denied", note: "no anon grant, as intended", ok: true };
+    }
     return { table, state: "error", note: `HTTP ${response.status}`, ok: false };
   }
 

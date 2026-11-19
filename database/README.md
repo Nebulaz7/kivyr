@@ -14,6 +14,9 @@ supabase db push
 `0008_realtime.sql` alters the `supabase_realtime` publication, which only
 exists on a Supabase project — not on a bare local Postgres.
 
+`0009_paper_execute.sql` defines `paper_execute_fill`, the only way paper money
+moves. See [The paper write path](#the-paper-write-path).
+
 ## Schema
 
 | Table | Owner | Purpose |
@@ -44,12 +47,51 @@ Every user-owned table has RLS enabled with no permissive catch-all:
 - **Agents cannot change settings.** No MCP tool writes `paper_accounts` or
   `guardrails`, and agent tokens are not Supabase sessions, so they cannot reach
   PostgREST at all.
+- **Paper money moves through one function.** `paper_execute_fill` is the only
+  writer of `cash_balance` and `positions`, and only `service_role` may execute
+  it.
 - **`device_codes` has no policy.** It is revoked from `anon` and
   `authenticated` entirely: a client able to read it could mint its own token.
 - **`live_orders` is select-only.** Approval runs through the API, so the
   guardrail check cannot be bypassed by writing directly.
 - **`assets` and `skills` are public reads.** Reference data, identical for all
   users, written only by the service role.
+
+## The paper write path
+
+Paper money moves in exactly one place: `public.paper_execute_fill`, defined in
+`0009_paper_execute.sql`. Nothing else in the schema can change
+`paper_accounts.cash_balance` or `positions`.
+
+The function does not do arithmetic. `packages/engine` computes the new cash,
+position and P&L; the function stores them. What it adds is failure handling
+that pure functions cannot:
+
+1. **Lock.** `select ... for update` on the account row, so two agents cannot
+   interleave a read-modify-write.
+2. **Reject stale input.** The caller passes the cash and position qty it
+   computed from. If either moved, the call raises `STALE_ACCOUNT` or
+   `STALE_POSITION` instead of overwriting a newer value with a figure derived
+   from an old one.
+3. **Write atomically.** Cash, position upsert, fill row, order status and
+   equity snapshot all land, or none of them do.
+4. **Stay idempotent.** An order that is already `filled` returns
+   `{filled: false, reason: "already_filled"}` rather than filling twice.
+
+It is `security definer` with `set search_path = ''`, executable by
+`service_role` only. The default `execute` grant to `PUBLIC` is revoked
+explicitly, because a browser that could call this function could mint a fill.
+
+A closed position stays in `positions` at `qty = 0` with its realized P&L. That
+keeps the dashboard honest, and it makes `sum(realized_pnl)` a valid total —
+which is what `api/scripts/paper-db-session.ts` reconciles against.
+
+### Numerics leave as text
+
+PostgREST serialises a `numeric` column as a JSON **number**, and `JSON.parse`
+turns that into a float. Every read of a money column therefore uses an explicit
+cast: `select=cash_balance::text`. `api/src/db/client.ts` documents this, and
+`api/src/paper/store.ts` is the only file that names these columns.
 
 ## Why `positions` is keyed by `asset_id`
 
