@@ -38,7 +38,7 @@ export default function Home() {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link
           href="/login"
-          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-inverse hover:bg-neutral-800"
         >
           Sign in
         </Link>

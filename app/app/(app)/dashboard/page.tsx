@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { signOut } from "./actions";
 import { AutoRefresh } from "./auto-refresh";
-import { loadDashboard, type OrderView, type SessionView } from "./data";
+import { loadDashboard, type OrderView, type PositionView, type SessionView } from "./data";
 import {
   fmtClock,
   fmtDay,
@@ -45,6 +45,9 @@ async function Dashboard() {
         <p className="text-sm text-neutral-500">{user.email ?? user.id}</p>
       </div>
       <div className="flex items-center gap-3">
+        <Link href="/live" className="text-sm text-neutral-600 hover:text-neutral-900">
+          Live trading
+        </Link>
         <Link href="/link" className="text-sm text-neutral-600 hover:text-neutral-900">
           Connect agent
         </Link>
@@ -172,7 +175,7 @@ function SectionCard({
   );
 }
 
-function PositionsTable({ positions }: { positions: { symbol: string; qty: string; avgPrice: string; realizedPnl: string }[] }) {
+function PositionsTable({ positions }: { positions: PositionView[] }) {
   return (
     <SectionCard title="Positions" hint={`${positions.length} open`}>
       {positions.length === 0 ? (
@@ -196,7 +199,18 @@ function PositionsTable({ positions }: { positions: { symbol: string; qty: strin
               const short = qty < 0;
               return (
                 <tr key={position.symbol} className="border-t border-neutral-100">
-                  <td className="py-2 font-sans font-medium text-neutral-900">{position.symbol}</td>
+                  <td className="py-2 font-sans font-medium text-neutral-900">
+                    {position.symbol}
+                    {!position.liveSupported ? (
+                      <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 align-middle text-[10px] font-medium uppercase tracking-wide text-neutral-500">
+                        paper only
+                      </span>
+                    ) : position.beta ? (
+                      <span className="ml-2 rounded bg-amber-50 px-1.5 py-0.5 align-middle text-[10px] font-medium uppercase tracking-wide text-amber-700">
+                        beta
+                      </span>
+                    ) : null}
+                  </td>
                   <td className="py-2">
                     <span
                       className={`rounded px-1.5 py-0.5 text-xs font-sans ${

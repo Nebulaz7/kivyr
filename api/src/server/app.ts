@@ -7,9 +7,18 @@
  */
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import type { Context } from "hono";
 import { authenticateBearer } from "../auth/agents.ts";
 import { approveDeviceFlow, pollDeviceFlow, startDeviceFlow } from "../auth/device.ts";
 import { getUserFromAccessToken } from "../auth/supabase-user.ts";
+import {
+  LiveError,
+  approveLiveOrder,
+  getLiveOrderStatus,
+  getLiveStatus,
+  rejectLiveOrder,
+  requestLiveOrder,
+} from "../live/service.ts";
 import type { ApiError } from "./contract.ts";
 import { handleMcpRequest } from "./mcp/server.ts";
 
@@ -109,6 +118,95 @@ export function createApp(): Hono {
     return c.json(await approveDeviceFlow(body.user_code, user.id));
   });
 
+  // --- Live trading ----------------------------------------------------
+
+  // These routes authenticate with the browser's Supabase session, the same
+  // token the approval page sends. Live orders originate from an agent over
+  // MCP, but approving one is a human action that must be possible from the
+  // dashboard, and the dashboard holds only a Supabase session.
+
+  app.get("/live/status", async (c) => {
+    const user = await requireSessionUser(c.req.header("authorization") ?? null);
+    if (!user) {
+      return c.json<ApiError>({ code: "UNAUTHORIZED", message: "Sign in to view live trading." }, 401);
+    }
+    try {
+      return c.json(await getLiveStatus(user.id));
+    } catch (error) {
+      return liveFailure(c, error);
+    }
+  });
+
+  app.post("/live/orders", async (c) => {
+    const user = await requireSessionUser(c.req.header("authorization") ?? null);
+    if (!user) {
+      return c.json<ApiError>({ code: "UNAUTHORIZED", message: "Sign in to place a live order." }, 401);
+    }
+
+    const body = await readJson(c);
+    const symbol = typeof body.symbol === "string" ? body.symbol.trim() : "";
+    const side = body.side === "buy" || body.side === "sell" ? body.side : null;
+    const notionalUsd =
+      typeof body.notional_usd === "string"
+        ? body.notional_usd
+        : typeof body.notional_usd === "number"
+          ? String(body.notional_usd)
+          : "";
+    const idempotencyKey =
+      typeof body.idempotency_key === "string" ? body.idempotency_key : undefined;
+
+    if (!symbol || !side || !notionalUsd) {
+      return c.json<ApiError>(
+        { code: "INVALID_ARGUMENT", message: "symbol, side and notional_usd are required." },
+        400,
+      );
+    }
+
+    try {
+      return c.json(
+        await requestLiveOrder({ userId: user.id, agentTokenId: null, symbol, side, notionalUsd, idempotencyKey }),
+      );
+    } catch (error) {
+      return liveFailure(c, error);
+    }
+  });
+
+  app.get("/live/orders/:id", async (c) => {
+    const user = await requireSessionUser(c.req.header("authorization") ?? null);
+    if (!user) {
+      return c.json<ApiError>({ code: "UNAUTHORIZED", message: "Sign in to view this order." }, 401);
+    }
+    try {
+      return c.json(await getLiveOrderStatus(user.id, c.req.param("id")));
+    } catch (error) {
+      return liveFailure(c, error);
+    }
+  });
+
+  app.post("/live/orders/:id/approve", async (c) => {
+    const user = await requireSessionUser(c.req.header("authorization") ?? null);
+    if (!user) {
+      return c.json<ApiError>({ code: "UNAUTHORIZED", message: "Sign in to approve an order." }, 401);
+    }
+    try {
+      return c.json(await approveLiveOrder(user.id, c.req.param("id")));
+    } catch (error) {
+      return liveFailure(c, error);
+    }
+  });
+
+  app.post("/live/orders/:id/reject", async (c) => {
+    const user = await requireSessionUser(c.req.header("authorization") ?? null);
+    if (!user) {
+      return c.json<ApiError>({ code: "UNAUTHORIZED", message: "Sign in to reject an order." }, 401);
+    }
+    try {
+      return c.json(await rejectLiveOrder(user.id, c.req.param("id")));
+    } catch (error) {
+      return liveFailure(c, error);
+    }
+  });
+
   // --- MCP -------------------------------------------------------------
 
   // `all` rather than `post`: the streamable transport also answers GET (SSE)
@@ -132,6 +230,21 @@ function bearer(header: string | null): string | null {
   if (!header) return null;
   const match = /^Bearer\s+(.+)$/i.exec(header.trim());
   return match?.[1]?.trim() ?? null;
+}
+
+/** Resolves a browser session's access token to a user, or null. */
+async function requireSessionUser(authorization: string | null) {
+  const token = bearer(authorization);
+  if (!token) return null;
+  return getUserFromAccessToken(token);
+}
+
+/** Maps a live-trading refusal to a 400 the client can act on; rethrows bugs. */
+function liveFailure(c: Context, error: unknown): Response {
+  if (error instanceof LiveError) {
+    return c.json({ code: error.code, message: error.message, ...error.detail }, 400);
+  }
+  throw error;
 }
 
 /**

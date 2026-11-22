@@ -37,6 +37,10 @@ export interface PositionView {
   qty: string;
   avgPrice: string;
   realizedPnl: string;
+  /** False when this asset can never be routed to Gateway, so it is paper-only. */
+  liveSupported: boolean;
+  /** Beta perps and memecoins. Advisory label only. */
+  beta: boolean;
 }
 
 export interface FillView {
@@ -153,7 +157,9 @@ export async function loadDashboard(): Promise<DashboardData> {
       .select("ts,equity::text,cash::text")
       .order("ts", { ascending: false })
       .limit(500),
-    supabase.from("positions").select("symbol,qty::text,avg_price::text,realized_pnl::text"),
+    supabase
+      .from("positions")
+      .select("asset_id,symbol,qty::text,avg_price::text,realized_pnl::text"),
     supabase
       .from("paper_orders")
       .select("id,symbol,side,type,qty::text,status,created_at,rejection")
@@ -180,12 +186,23 @@ export async function loadDashboard(): Promise<DashboardData> {
 
   // Newest first from the query, oldest first for the curve.
   const snapshots: SnapshotView[] = (snapRes.data ?? []).slice().reverse();
-  const positions: PositionView[] = (posRes.data ?? []).map((row) => ({
-    symbol: row.symbol,
-    qty: row.qty,
-    avgPrice: row.avg_price,
-    realizedPnl: row.realized_pnl,
-  }));
+
+  const positionRows = posRes.data ?? [];
+  const assetFlags = await loadAssetFlags(
+    supabase,
+    positionRows.map((row) => row.asset_id),
+  );
+  const positions: PositionView[] = positionRows.map((row) => {
+    const flags = assetFlags.get(row.asset_id);
+    return {
+      symbol: row.symbol,
+      qty: row.qty,
+      avgPrice: row.avg_price,
+      realizedPnl: row.realized_pnl,
+      liveSupported: flags?.liveSupported ?? true,
+      beta: flags?.beta ?? false,
+    };
+  });
 
   const orderRows = orderRes.data ?? [];
   const fillsByOrder = await loadFills(
@@ -225,6 +242,27 @@ export async function loadDashboard(): Promise<DashboardData> {
 }
 
 type SupabaseServer = Awaited<ReturnType<typeof createServerSupabase>>;
+
+/**
+ * Reads the live/beta flag for each held asset.
+ *
+ * A missing flag defaults to live-"supported" rather than paper-only: showing a
+ * false "paper only" badge on a live asset would be worse than showing none.
+ */
+async function loadAssetFlags(
+  supabase: SupabaseServer,
+  assetIds: string[],
+): Promise<Map<string, { liveSupported: boolean; beta: boolean }>> {
+  const map = new Map<string, { liveSupported: boolean; beta: boolean }>();
+  const unique = [...new Set(assetIds)];
+  if (unique.length === 0) return map;
+
+  const { data } = await supabase.from("assets").select("id,live_supported,beta").in("id", unique);
+  for (const row of data ?? []) {
+    map.set(row.id, { liveSupported: row.live_supported, beta: row.beta });
+  }
+  return map;
+}
 
 async function loadFills(
   supabase: SupabaseServer,

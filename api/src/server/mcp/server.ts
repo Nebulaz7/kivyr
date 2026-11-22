@@ -23,6 +23,7 @@ import type { AgentIdentity } from "../../auth/agents.ts";
 import { getPrice } from "../../prices/service.ts";
 import { getSkillBySlug, listSkills } from "../../skills/store.ts";
 import { PaperError, cancelPaperOrder, placePaperOrder, sweepPendingOrders } from "../../paper/execute.ts";
+import { getLiveOrderStatus, requestLiveOrder } from "../../live/service.ts";
 import {
   endPaperSession,
   getEquityHistory,
@@ -189,12 +190,17 @@ async function dispatch(
 
     // --- Live (Day 5) -----------------------------------------------------
     case "request_live_order":
+      return requestLiveOrder({
+        userId: identity.userId,
+        agentTokenId: identity.tokenId,
+        symbol: requireString(args, "symbol"),
+        side: requireEnum(args, "side", ["buy", "sell"]),
+        notionalUsd: requireDecimal(args, "notional_usd"),
+        idempotencyKey: optionalString(args, "idempotency_key"),
+      });
+
     case "get_live_order_status":
-      throw new PaperError(
-        "LIVE_NOT_ENABLED",
-        "Live trading through True Markets Gateway is not enabled yet. " +
-          "Paper trading is fully available.",
-      );
+      return getLiveOrderStatus(identity.userId, requireString(args, "order_id"));
 
     default:
       throw new PaperError("UNKNOWN_TOOL", `No tool named ${name}.`, { tool: name });
@@ -345,22 +351,26 @@ const TOOLS: Tool[] = [
   {
     name: "request_live_order",
     description:
-      "Request a real-money order through True Markets Gateway, subject to guardrails. " +
-      "Not enabled in this build; returns LIVE_NOT_ENABLED.",
+      "Request a real-money order through True Markets Gateway, subject to the user's " +
+      "guardrails. notional_usd is the USD amount to spend (buy) or receive (sell). " +
+      "Orders above the approval threshold come back as pending_approval and wait for a " +
+      "human tap in the dashboard; orders breaching a limit come back rejected. On a " +
+      "deployment without execution enabled the order is quoted and signed but not sent. " +
+      "Pass an idempotency_key so a retry resolves to the same trade.",
     inputSchema: {
       type: "object",
       properties: {
-        symbol: { type: "string" },
+        symbol: { type: "string", description: "e.g. SOL. Must be live-tradeable." },
         side: { type: "string", enum: ["buy", "sell"] },
-        qty: { type: "string" },
-        idempotency_key: { type: "string" },
+        notional_usd: { type: "string", description: "USD amount as a decimal string, e.g. \"2\"." },
+        idempotency_key: { type: "string", description: "Reuse across retries of one intent." },
       },
-      required: ["symbol", "side", "qty"],
+      required: ["symbol", "side", "notional_usd"],
     },
   },
   {
     name: "get_live_order_status",
-    description: "Status of a live order. Not enabled in this build; returns LIVE_NOT_ENABLED.",
+    description: "Current status of a live order by its id.",
     inputSchema: {
       type: "object",
       properties: { order_id: { type: "string" } },
