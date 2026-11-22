@@ -569,6 +569,21 @@ export async function listEquitySnapshots(
   return rows;
 }
 
+/** Appends a point to the equity curve. */
+export async function insertEquitySnapshot(input: {
+  accountId: string;
+  sessionId: string | null;
+  equity: string;
+  cash: string;
+}): Promise<void> {
+  await insert("equity_snapshots", {
+    account_id: input.accountId,
+    session_id: input.sessionId,
+    equity: input.equity,
+    cash: input.cash,
+  });
+}
+
 /** Fills belonging to one session, for the report's win/loss tally. */
 export async function listSessionFills(
   sessionId: string,
@@ -651,6 +666,66 @@ export async function endSession(sessionId: string, report: unknown): Promise<vo
     ended_at: new Date().toISOString(),
     report,
   });
+}
+
+export interface WorkerAccount {
+  id: string;
+  userId: string;
+  /** The account's active session, when one is running. */
+  sessionId: string | null;
+}
+
+/**
+ * Accounts worth a snapshot on this tick: those with an active session and those
+ * holding an open position. Everything else is flat and idle, and writing a
+ * point for it would grow the table without adding anything to the curve.
+ */
+export async function listWorkerAccounts(): Promise<WorkerAccount[]> {
+  const [sessions, positions] = await Promise.all([
+    select<{ id: string; account_id: string }>("sessions", {
+      select: "id,account_id",
+      filters: { status: "eq.active" },
+      // Latest first, so the first active session seen per account is the newest.
+      query: { order: "started_at.desc" },
+    }),
+    select<{ account_id: string }>("positions", {
+      select: "account_id",
+      filters: { qty: "neq.0" },
+    }),
+  ]);
+
+  const sessionByAccount = new Map<string, string>();
+  const accountIds = new Set<string>();
+  for (const row of sessions) {
+    if (!sessionByAccount.has(row.account_id)) sessionByAccount.set(row.account_id, row.id);
+    accountIds.add(row.account_id);
+  }
+  for (const row of positions) accountIds.add(row.account_id);
+  if (accountIds.size === 0) return [];
+
+  const ids = [...accountIds];
+  const accounts = await select<{ id: string; user_id: string }>("paper_accounts", {
+    select: "id,user_id",
+    filters: { id: `in.(${ids.join(",")})` },
+  });
+
+  return accounts.map((row) => ({
+    id: row.id,
+    userId: row.user_id,
+    sessionId: sessionByAccount.get(row.id) ?? null,
+  }));
+}
+
+/** Sessions whose `ends_at` has passed but whose status is still `active`. */
+export async function listOverdueSessions(
+  nowIso: string,
+): Promise<Array<{ id: string; accountId: string }>> {
+  const rows = await select<{ id: string; account_id: string }>("sessions", {
+    select: "id,account_id",
+    filters: { status: "eq.active", ends_at: `lte.${nowIso}` },
+    query: { order: "ends_at.asc" },
+  });
+  return rows.map((row) => ({ id: row.id, accountId: row.account_id }));
 }
 
 function toSession(row: SessionDbRow): SessionRow {

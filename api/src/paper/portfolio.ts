@@ -28,6 +28,7 @@ import {
   getAccountByUser,
   getAssetById,
   getSession,
+  insertEquitySnapshot,
   listEquitySnapshots,
   listPositions,
   listSessionFills,
@@ -333,6 +334,17 @@ export async function endPaperSession(
   ];
 
   const report = await buildFromPoints(account, session.id, startingEquity, withNow);
+
+  // Persist the closing point too. The report is built from an in-memory copy of
+  // `withNow`, so without this the curve a dashboard reads back would stop at
+  // the last tick before the session closed.
+  await insertEquitySnapshot({
+    accountId: account.id,
+    sessionId: session.id,
+    equity: portfolio.equity,
+    cash: portfolio.cash,
+  });
+
   await endSession(session.id, report);
 
   return {

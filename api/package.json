@@ -13,7 +13,10 @@
     "paper:session": "node scripts/paper-session.ts",
     "paper:db": "node scripts/paper-db-session.ts",
     "gateway:verify": "node scripts/verify-gateway.ts",
-    "tokens:issue": "node scripts/issue-token.ts"
+    "tokens:issue": "node scripts/issue-token.ts",
+    "worker": "node scripts/worker.ts",
+    "worker:once": "node scripts/worker.ts --once",
+    "worker:dev": "node --watch scripts/worker.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.0",
