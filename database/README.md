@@ -93,6 +93,11 @@ turns that into a float. Every read of a money column therefore uses an explicit
 cast: `select=cash_balance::text`. `api/src/db/client.ts` documents this, and
 `api/src/paper/store.ts` is the only file that names these columns.
 
+It also returns **snake_case** keys. Every store read maps the row explicitly
+rather than declaring the response to be the domain type: the two shapes are not
+the same, and assuming they were produced `undefined` for `avgPrice` and
+`realizedPnl` that only surfaced as a Decimal error during reconciliation.
+
 ## Why `positions` is keyed by `asset_id`
 
 `assets.symbol` is not unique. The real catalog lists 18 symbols on both a defi

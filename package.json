@@ -5,6 +5,9 @@
   "packageManager": "pnpm@12.4.2",
   "scripts": {
     "dev:web": "pnpm --filter app dev",
+    "dev:api": "pnpm --filter @kivyr/api dev",
+    "cli:build": "pnpm --filter @kivyr/cli build",
+    "db:bundle": "node database/bundle.mjs --with-seed",
     "test:engine": "pnpm --filter @kivyr/engine test",
     "typecheck": "pnpm -r typecheck",
     "assets:sync": "pnpm --filter @kivyr/api assets:sync",

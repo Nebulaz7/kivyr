@@ -6,14 +6,20 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test src/gateway/assets.test.ts src/gateway/signer.test.ts",
+    "dev": "node --watch src/server/main.ts",
+    "start": "node src/server/main.ts",
     "assets:sync": "node scripts/sync-assets.ts",
     "check:db": "node scripts/check-db.ts",
     "paper:session": "node scripts/paper-session.ts",
     "paper:db": "node scripts/paper-db-session.ts",
-    "gateway:verify": "node scripts/verify-gateway.ts"
+    "gateway:verify": "node scripts/verify-gateway.ts",
+    "tokens:issue": "node scripts/issue-token.ts"
   },
   "dependencies": {
-    "@kivyr/engine": "workspace:*"
+    "@hono/node-server": "^1.14.0",
+    "@kivyr/engine": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "hono": "^4.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",

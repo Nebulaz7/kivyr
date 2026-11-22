@@ -180,6 +180,7 @@ async function main(): Promise<void> {
       newQty: change.position.qty,
       newAvgPrice: change.position.avgPrice,
       newRealizedPnl: change.position.realizedPnl,
+      realizedDelta: change.positionChange.realizedPnlDelta,
       sessionId: null,
       equity: marked,
     });
@@ -338,8 +339,10 @@ async function resolveUserId(): Promise<string> {
   if (rows.length > 1) {
     const list = rows.map((r) => `    ${r.id}  ${r.email ?? "(no email)"}`).join("\n");
     throw new Error(
-      `more than one user exists; pass --user-id:\n${list}\n\n` +
-        `(need the full list? node scripts/paper-db-session.ts --list)`,
+      `more than one user exists, so pick one explicitly:\n${list}\n\n` +
+        `  node scripts/paper-db-session.ts --user-id <uuid> --reset\n` +
+        `  node scripts/paper-db-session.ts --email <address> --reset\n\n` +
+        `(full list: node scripts/paper-db-session.ts --list)`,
     );
   }
   const only = rows[0];
@@ -433,5 +436,9 @@ function parseArgs(argv: string[]): Args {
 
 main().catch((error) => {
   console.error(`\n✗ ${error instanceof Error ? error.message : error}`);
-  process.exit(1);
+  // Exit code rather than process.exit(): a hard exit while undici's keep-alive
+  // sockets are still open trips a libuv assertion on Windows. Setting the code
+  // and letting the loop drain is the difference between a clean failure and a
+  // scary one.
+  process.exitCode = 1;
 });

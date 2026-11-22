@@ -34,3 +34,4 @@ pnpm-debug.log*
 # os
 .DS_Store
 Thumbs.db
+test_mcps/

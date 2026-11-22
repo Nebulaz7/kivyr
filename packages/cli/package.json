@@ -1,0 +1,30 @@
+{
+  "name": "@kivyr/cli",
+  "version": "0.1.0",
+  "description": "Paper trade with your agent. Go live when it works.",
+  "type": "module",
+  "bin": {
+    "kivyr": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "mcp",
+    "trading",
+    "paper-trading",
+    "agent"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5"
+  }
+}

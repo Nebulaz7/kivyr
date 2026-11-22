@@ -66,6 +66,32 @@ export function supabaseCredentials(): SupabaseCredentials {
   return cache;
 }
 
+/**
+ * The anon key, used for one thing only: asking Supabase to validate a user's
+ * access token during the device-login approval.
+ *
+ * It is public by design, but it is still read from the app's env rather than
+ * being inlined, so there is one place to rotate it.
+ */
+export function supabaseAnonKey(): string {
+  const apiEnv = readEnvFile(API_ENV);
+  const appEnv = readEnvFile(APP_ENV);
+
+  const key =
+    process.env.SUPABASE_ANON_KEY ??
+    apiEnv.get("SUPABASE_ANON_KEY") ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+    appEnv.get("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+
+  if (!key) {
+    throw new Error(
+      `Found no Supabase anon key. Expected SUPABASE_ANON_KEY in ${API_ENV}, ` +
+        `or NEXT_PUBLIC_SUPABASE_ANON_KEY in ${APP_ENV}.`,
+    );
+  }
+  return key;
+}
+
 function readEnvFile(path: string): Map<string, string> {
   const values = new Map<string, string>();
   if (!existsSync(path)) return values;

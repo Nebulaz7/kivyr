@@ -187,9 +187,12 @@ Once 5b passes:
 
 ```bash
 cd api
-node scripts/paper-db-session.ts --list        # should show your one profile
+node scripts/paper-db-session.ts --list        # which profiles exist?
 node scripts/paper-db-session.ts --reset       # full session, persisted
 ```
+
+If `--list` shows more than one profile, pass `--user-id <uuid> --reset`. The
+script refuses to guess which account to spend from.
 
 It should print five fills against live SOL prices, then:
 
