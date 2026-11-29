@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -80,61 +81,55 @@ export default function LoginPage() {
   return (
     <main className="flex flex-1 items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-semibold tracking-tight">Kivyr</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          Paper trade with your agent. Go live when it works.
-        </p>
+        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-neutral-900">
+          kivyr
+        </Link>
+        <p className="mt-2 text-sm text-neutral-500">Paper trade with your agent.</p>
 
         <form
           onSubmit={step === "code" ? onVerify : onSend}
           className="mt-8 flex flex-col gap-3"
         >
-          <label htmlFor="email" className="text-sm font-medium">
-            Email
-          </label>
           <input
             id="email"
             type="email"
             required
             autoComplete="email"
+            aria-label="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             readOnly={step === "code"}
             placeholder="you@example.com"
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-900 read-only:bg-neutral-50 read-only:text-neutral-500"
+            className="rounded-md border border-neutral-300 bg-neutral-50 px-3 py-2.5 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-500 focus:border-neutral-500 read-only:bg-neutral-100 read-only:text-neutral-500"
           />
 
           {step === "code" ? (
-            <>
-              <label htmlFor="token" className="mt-2 text-sm font-medium">
-                Code from your email
-              </label>
-              <input
-                id="token"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                required
-                autoFocus
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                placeholder="123456"
-                className="rounded-md border border-neutral-300 px-3 py-2 font-mono text-sm tracking-widest outline-none focus:border-neutral-900"
-              />
-            </>
+            <input
+              id="token"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              aria-label="Code from your email"
+              required
+              autoFocus
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              placeholder="123456"
+              className="rounded-md border border-neutral-300 bg-neutral-50 px-3 py-2.5 text-center font-mono text-base tracking-[0.35em] text-neutral-900 outline-none transition-colors placeholder:text-neutral-500 focus:border-neutral-500"
+            />
           ) : null}
 
           {error ? (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-400">
               {error}
             </p>
           ) : notice ? (
-            <p className="text-sm text-neutral-600">{notice}</p>
+            <p className="text-sm text-neutral-500">{notice}</p>
           ) : null}
 
           <button
             type="submit"
             disabled={busy}
-            className="mt-2 rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-inverse hover:bg-neutral-800 disabled:opacity-50"
+            className="mt-1 rounded-md bg-neutral-900 px-3 py-2.5 text-sm font-medium text-inverse transition-colors hover:bg-neutral-800 disabled:opacity-50"
           >
             {step === "code"
               ? busy
@@ -142,7 +137,7 @@ export default function LoginPage() {
                 : "Verify code"
               : busy
                 ? "Sending…"
-                : "Send me a code"}
+                : "Send code"}
           </button>
 
           {step === "code" ? (
@@ -154,16 +149,15 @@ export default function LoginPage() {
                 setError(null);
                 setNotice(null);
               }}
-              className="text-sm text-neutral-500 underline-offset-4 hover:underline"
+              className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
             >
               Use a different email
             </button>
           ) : null}
         </form>
 
-        <p className="mt-6 text-xs text-neutral-500">
-          No password. The same code works in the CLI:{" "}
-          <code className="rounded bg-neutral-100 px-1 py-0.5">npx kivyr login</code>
+        <p className="mt-8 font-mono text-[11px] text-neutral-500">
+          npx kivyr login
         </p>
       </div>
     </main>

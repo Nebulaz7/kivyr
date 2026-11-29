@@ -15,9 +15,12 @@ export function SiteNav() {
           <a href="#how" className="text-sm text-muted transition-colors hover:text-ink">
             How it works
           </a>
-          <a href="#guardrails" className="text-sm text-muted transition-colors hover:text-ink">
-            Guardrails
+          <a href="#faq" className="text-sm text-muted transition-colors hover:text-ink">
+            FAQ
           </a>
+          <Link href="/quickstart" className="text-sm text-muted transition-colors hover:text-ink">
+            Quickstart
+          </Link>
           <Link href="/marketplace" className="text-sm text-muted transition-colors hover:text-ink">
             Marketplace
           </Link>
