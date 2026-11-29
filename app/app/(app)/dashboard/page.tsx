@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { signOut } from "./actions";
-import { AutoRefresh } from "./auto-refresh";
+import { RealtimeRefresh } from "./realtime-refresh";
 import { loadDashboard, type OrderView, type PositionView, type SessionView } from "./data";
 import {
   fmtClock,
@@ -54,7 +54,7 @@ async function Dashboard() {
         <Link href="/settings" className="text-sm text-neutral-600 hover:text-neutral-900">
           Settings
         </Link>
-        <AutoRefresh />
+        <RealtimeRefresh accountId={data.account?.id} />
         <form action={signOut}>
           <button
             type="submit"

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/gateway/assets.test.ts src/gateway/signer.test.ts",
+    "test": "node --test src/gateway/assets.test.ts src/gateway/signer.test.ts src/server/mcp/smoke.test.ts",
+    "smoke:mcp": "node --test src/server/mcp/smoke.test.ts",
     "dev": "node --watch src/server/main.ts",
     "start": "node src/server/main.ts",
     "assets:sync": "node scripts/sync-assets.ts",

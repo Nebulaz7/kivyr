@@ -49,6 +49,34 @@ pnpm dev:api      # api on :8787
 pnpm dev:worker   # equity snapshots every 30s
 ```
 
+The dashboard subscribes to Supabase Realtime on `paper_orders`, `positions`,
+`paper_fills` and `equity_snapshots` instead of blind polling. Migration 0008
+adds those tables to the `supabase_realtime` publication and the 0005 select
+policies scope each subscriber to its own account. A 30-second fallback poll and
+a manual Refresh button stay in place for projects where realtime is disabled or
+the socket is blocked.
+
+## Testing
+
+```bash
+pnpm test:engine                    # pure money math, the spec
+pnpm --filter @kivyr/api test       # gateway + signer + MCP smoke (hermetic)
+```
+
+The MCP smoke test verifies the HTTP contract (health, `/mcp` auth, CORS) with no
+credentials, so it runs on every `pnpm test`. To also exercise the full paper
+loop — session, fill, idempotent retry, flatten, report — give it an agent token.
+This spends *paper* money; it never places an execution-enabled live order.
+
+```bash
+# in process, against the same app code (loads api/.env for DB access)
+KIVYR_SMOKE_TOKEN=kivyr_… pnpm --filter @kivyr/api smoke:mcp
+
+# or against a running server
+KIVYR_SMOKE_MCP_URL=http://localhost:8787/mcp KIVYR_SMOKE_TOKEN=kivyr_… \
+  pnpm --filter @kivyr/api smoke:mcp
+```
+
 ## Live trading and the execution switch
 
 Live orders are real Gateway orders, separate from paper in every table and code

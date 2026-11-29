@@ -19,6 +19,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
  */
 
 export interface AccountView {
+  id: string;
   cash: string;
   starting: string;
   slippageBps: number;
@@ -135,8 +136,9 @@ export async function loadDashboard(): Promise<DashboardData> {
 
   const accountRes = await supabase
     .from("paper_accounts")
-    .select("cash_balance::text,starting_balance::text,slippage_bps,fee_bps")
+    .select("id,cash_balance::text,starting_balance::text,slippage_bps,fee_bps")
     .maybeSingle<{
+      id: string;
       cash_balance: string;
       starting_balance: string;
       slippage_bps: number;
@@ -178,6 +180,7 @@ export async function loadDashboard(): Promise<DashboardData> {
   }
 
   const account: AccountView = {
+    id: accountRes.data.id,
     cash: accountRes.data.cash_balance,
     starting: accountRes.data.starting_balance,
     slippageBps: accountRes.data.slippage_bps,
