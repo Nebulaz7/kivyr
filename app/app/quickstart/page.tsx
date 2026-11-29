@@ -30,24 +30,15 @@ const STEPS = [
     body: "Read https://github.com/Nebulaz7/kivyr/blob/main/KIVYR_AGENT_GUIDE.md and follow the instructions to connect Kivyr in the current agent.",
     // block: MCP_JSON,
   },
-  // {
-  //   title: "Start the login",
-  //   body: "Run this in your terminal. It prints an 8-character code and waits for you to approve it.",
-  //   block: CLI_COMMAND,
-  // },
-  // {
-  //   title: "Approve the code",
-  //   body: "Enter the code on the Connect page while signed in. Approving binds that terminal to your account and prints an agent token.",
-  //   action: { href: "/link", label: "Open connect" },
-  // },
-  // {
-  //   title: "Paste the token",
-  //   body: "Replace the placeholder in your MCP config with the token from the terminal. Keep it out of version control.",
-  // },
-  // {
-  //   title: "Let the agent trade",
-  //   body: "Restart your agent and ask it for a quote or a paper order. Watch the desk update as fills land. Enable live trading only when you trust the record.",
-  // },
+  {
+    title: "Approve the code",
+    body: "Enter the code on the Connect page while signed in. Approving binds that terminal to your account and prints an agent token.",
+    action: { href: "/link", label: "Open connect" },
+  },
+  {
+    title: "Let the agent trade",
+    body: "Restart your agent and ask it for a quote or a paper order. Watch the desk update as fills land. Enable live trading only when you trust the record.",
+  },
 ];
 
 export default function QuickstartPage() {

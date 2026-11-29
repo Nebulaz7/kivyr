@@ -1,0 +1,4053 @@
+{
+  "serverInfo": {
+    "name": "openmotion",
+    "title": "OpenMotion",
+    "version": "0.2.1",
+    "icons": [
+      {
+        "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjkxIiBoZWlnaHQ9IjI5MSIgdmlld0JveD0iMCAwIDI5MSAyOTEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTQ1LjUgMEMyMjUuODU3IDAgMjkxIDY1LjE0MjYgMjkxIDE0NS41QzI5MSAyMjUuODU3IDIyNS44NTcgMjkxIDE0NS41IDI5MUgxOS4zNTgxQzguNjQzODUgMjkxIDAuMDAwNjgxOTgyIDI4Mi4zNTggMC4wMDA2MTY0NDIgMjcxLjY0NEMwLjAwMDQxNzkzOSAyMzkuMTkzIDEuNTA2MjRlLTA5IDE3NC41MjMgMCAxNDUuNUMwIDY1LjE0MjYgNjUuMTQyNiA1LjIwNjllLTA2IDE0NS41IDBaTTE0NS41MDEgMjkuMTAwNEM4MS4yMTQ3IDI5LjEwMDQgMjkuMTAwNCA4MS4yMTQ3IDI5LjEwMDQgMTQ1LjUwMUMyOS4xMDA1IDIwOS43ODYgODEuMjE0NyAyNjEuOSAxNDUuNTAxIDI2MS45QzIwOS43ODYgMjYxLjkgMjYxLjkgMjA5Ljc4NiAyNjEuOSAxNDUuNTAxQzI2MS45IDgxLjIxNDcgMjA5Ljc4NiAyOS4xMDA0IDE0NS41MDEgMjkuMTAwNFoiIGZpbGw9IiMyMDIwMjAiLz4KPHBhdGggZD0iTTEzNy45MzQgMjE1LjA0TDk0LjMxMTkgMTAwLjI0N0M5Mi45MDAyIDk2LjUzMTcgOTYuNTI4NiA5Mi44ODk1IDEwMC4yMTkgOTQuMzE3MkwyMTUuMDY3IDEzOC43NDlDMjE5Ljc5MyAxNDAuNTc4IDIxOC40OTEgMTQ3LjYzMyAyMTMuNDI3IDE0Ny42MzNIMTQ2Ljc2OVYyMTMuNEMxNDYuNzY5IDIxOC40OTkgMTM5Ljc0NCAyMTkuODA0IDEzNy45MzQgMjE1LjA0WiIgZmlsbD0iIzIwMjAyMCIvPgo8L3N2Zz4K",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ],
+        "theme": "light"
+      },
+      {
+        "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjkxIiBoZWlnaHQ9IjI5MSIgdmlld0JveD0iMCAwIDI5MSAyOTEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTQ1LjUgMEMyMjUuODU3IDAgMjkxIDY1LjE0MjYgMjkxIDE0NS41QzI5MSAyMjUuODU3IDIyNS44NTcgMjkxIDE0NS41IDI5MUgxOS4zNTgxQzguNjQzODUgMjkxIDAuMDAwNjgxOTgyIDI4Mi4zNTggMC4wMDA2MTY0NDIgMjcxLjY0NEMwLjAwMDQxNzkzOSAyMzkuMTkzIDEuNTA2MjRlLTA5IDE3NC41MjMgMCAxNDUuNUMwIDY1LjE0MjYgNjUuMTQyNiA1LjIwNjllLTA2IDE0NS41IDBaTTE0NS41MDEgMjkuMTAwNEM4MS4yMTQ3IDI5LjEwMDQgMjkuMTAwNCA4MS4yMTQ3IDI5LjEwMDQgMTQ1LjUwMUMyOS4xMDA1IDIwOS43ODYgODEuMjE0NyAyNjEuOSAxNDUuNTAxIDI2MS45QzIwOS43ODYgMjYxLjkgMjYxLjkgMjA5Ljc4NiAyNjEuOSAxNDUuNTAxQzI2MS45IDgxLjIxNDcgMjA5Ljc4NiAyOS4xMDA0IDE0NS41MDEgMjkuMTAwNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTEzNy45MzQgMjE1LjA0TDk0LjMxMTkgMTAwLjI0N0M5Mi45MDAyIDk2LjUzMTcgOTYuNTI4NiA5Mi44ODk1IDEwMC4yMTkgOTQuMzE3MkwyMTUuMDY3IDEzOC43NDlDMjE5Ljc5MyAxNDAuNTc4IDIxOC40OTEgMTQ3LjYzMyAyMTMuNDI3IDE0Ny42MzNIMTQ2Ljc2OVYyMTMuNEMxNDYuNzY5IDIxOC40OTkgMTM5Ljc0NCAyMTkuODA0IDEzNy45MzQgMjE1LjA0WiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ],
+        "theme": "dark"
+      }
+    ]
+  },
+  "dataDirectory": "C:\\Users\\PC\\AppData\\Local\\openmotion\\data",
+  "tools": [
+    {
+      "name": "openmotion_assets_use",
+      "title": "OpenMotion · Assets Use",
+      "description": "Preferred Agent route for new media: discover providers and full model IDs through openmotion_media_use inspect/reference/models, then generate, track the original job, inspect fixed versions and import only selected versions into a film project. No carrier project is needed. Manage reusable workspace assets independently of film projects. list/get read images, video and audio, immutable versions and generation provenance. import copies a real local file (max 500 MB); generate uses the configured Model Gateway and returns a job, not finished media. First inspect providers/models through openmotion_media_use. Use stable requestId for import/generate/import_to_project, poll the original job with status, and never automatically resubmit a paid request. Project media generation also saves to this library. jobs/status include those new tasks. When savePending is true, retry_save with jobId and a stable requestId saves retained local outputs without another model request. assetId + parentVersionId creates another version; references pin exact versions: image models with supportsImageReference edit with up to maxInputImages references (default one; local Codex and OpenDesign account editing take one), and video models that publish maxInputImages take one first-frame reference. update can rename, move to trash, restore from trash or select a current version; older bytes remain. import_to_project copies a pinned version into an explicit project using its normal import/history protections; it never places it on the timeline. Use resume with the original jobId and a stable requestId to check a failed/interrupted Cloud task or account image task with a known remoteId, without uploading inputs or submitting another paid generation. Cancelled jobs and confirmed remote failures cannot resume. Use retry_save only for retained local outputs (savePending); regeneration is a separate paid request requiring authorization. Studio offers Check original task for Cloud jobs and Continue download for account images. Account image recovery reuses the original prompt/model and remote task; draft edits apply only to a new generation. Partial files resume only with verified asset identity, local checksum and strong ETag; otherwise the same image downloads from zero. Account video/audio recovery is not supported. Reference counts follow the selected model before any reference file is read; there is no fixed library count ceiling. Local Codex/account editing remains one image, video remains one first frame, and project referenceAsset remains image-only. Generated assets, imported project media and composition edits remain separate. action=read requires assetId and versionId and returns bounded image previews, timestamped video frames or a mono 16 kHz WAV audio clip. get remains metadata-only. Read does not generate, create a project or change asset versions; retained trash is readable. Media interpretation/playback depends on the host. Use action=brand_kit with a brandKit command to browse, extract and manage style-only Brand Kits. Use get to read job status and expectedUpdatedAt for package or edits. Brand Kits never determine the film timeline. action=transcript takes a transcript command. models discovers configured OpenAI-compatible ASR models; sources lists project media; submit creates a persistent transcription job with explicit projectId/sourcePath and stable requestId. Poll status; never automatically resubmit a paid request. list/get expose source-relative segments, optional real word timestamps and speaker labels. cancel stops local work without promising remote billing cancellation. import accepts segments or SRT/VTT subtitles; update requires expectedTranscriptRevision and preserves the original. export returns TXT/SRT/VTT/JSON content; SRT/VTT optionally accept all four placement fields sourceStart/sourceEnd/timelineStart/playbackRate to match the edited output instead of the original source. captions atomically adds or replaces this transcript’s editable subtitle layer in compositionPath through project version history; requires explicit sourceStart/sourceEnd, timelineStart and playbackRate, expectedTranscriptRevision, expectedRevision and expectedVersionId. caption_add creates editable manual text (textKind=text) or caption clips (textKind=caption, default) without media or a model, from either explicitly timed segments or SRT/VTT subtitles. timelineStart offsets their timing; requires compositionPath, expectedRevision, expectedVersionId and stable requestId. Select clips to edit text, trim, split or move using native editing. caption_add and captions return trackId for follow-up selection and edits. caption_toggle atomically sets visible for all caption tracks (not text tracks); first enabling creates an empty native caption lane, later additions fill it, and disabling preserves content. Requires visible, compositionPath, expectedRevision, expectedVersionId and requestId; respects locks. caption_tracks lists managed text and caption tracks in compositionPath, including kind=text|caption, identity, settings, cue count and lock state. caption_export returns SRT or VTT content from saved visible native captions in compositionPath, including manual text edits, splits and trims; optional transcriptId selects one managed track (including legacy text). Without it, all visible caption tracks are combined. Hidden cues are omitted and no ASR model is needed. Nested independent scenes must be exported from their own composition. caption_update changes captionSettings (preset, position, scale, visible) or removes a managed track with remove=true; requires transcriptId as the track identity, expectedRevision, expectedVersionId and requestId. It preserves authored cue timing and text, respects locks and uses the same native history. captions also accepts captionSettings, including sentence or word pacing; word highlighting requires real ordered word timestamps that still match the text. Timed operations reject text-only results; timings are never fabricated. Re-transcribe changed media. Use corrected transcripts to plan edits; transcript text changes do not cut media. Agents can translate segments while preserving timing, import each language as a separate transcript, duplicate projects and export platform versions with the existing project/edit/export tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "list",
+              "get",
+              "import",
+              "update",
+              "generate",
+              "jobs",
+              "status",
+              "cancel",
+              "retry_save",
+              "resume",
+              "import_to_project",
+              "read",
+              "brand_kit",
+              "transcript"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[\\w-]{1,100}$"
+          },
+          "assetId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "versionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "parentVersionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "jobId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Readable display name: preserve meaningful user/source names; for generated, derived or unnamed media use content plus optional purpose, in the project namingLanguage. Supply with generate/import; import_to_project defaults to the saved library name and accepts a name only for explicit renames or missing-name repairs. Keep UUIDs in IDs and the full prompt in prompt."
+          },
+          "sourcePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "modality": {
+            "enum": [
+              "image",
+              "video",
+              "audio"
+            ]
+          },
+          "source": {
+            "enum": [
+              "upload",
+              "generated"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "trash": {
+            "type": "boolean"
+          },
+          "sort": {
+            "enum": [
+              "newest",
+              "oldest",
+              "name"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "mode": {
+            "enum": [
+              "text-to-image",
+              "text-to-video",
+              "text-to-audio",
+              "text-to-speech"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Pinned image versions in prompt order. The selected model limits the count: image edits up to its maxInputImages; video models with maxInputImages take one first frame."
+          },
+          "conversationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "changes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "trashed": {
+                "type": "boolean"
+              },
+              "currentVersionId": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "timestamps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "read video only: at most four frame times in seconds. Defaults to the first frame."
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0,
+            "description": "read audio only: clip start in seconds, default 0."
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 15,
+            "description": "read audio only: clip length in seconds, default 10 (clipped to available audio), maximum 15."
+          },
+          "brandKit": {
+            "description": "Brand Kit command for action=brand_kit. Brand Kits are visual references, separate from templates and project timing.",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "catalog"
+                    ]
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "operation"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "list"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "get"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "create"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[\\w-]+$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "url",
+                  "requestId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "import"
+                    ]
+                  },
+                  "catalogId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "catalogId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "preview"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "package"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "retry"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "rescan"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "cancel"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "remove"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "edit"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "style": {
+                    "type": "object",
+                    "properties": {
+                      "background": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "foreground": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "primary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "onPrimary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "surface": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "headingFont": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "bodyFont": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "radius": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "gradient": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "background",
+                      "foreground",
+                      "primary",
+                      "onPrimary",
+                      "surface",
+                      "headingFont",
+                      "bodyFont",
+                      "radius",
+                      "gradient"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "context"
+                    ]
+                  },
+                  "kitId": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+                  },
+                  "rules": {
+                    "type": "array",
+                    "maxItems": 40,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240
+                      },
+                      "data": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 11184812
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "data"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "remove": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "kitId",
+                  "expectedUpdatedAt"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "transcript": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "enum": [
+                  "models",
+                  "sources",
+                  "list",
+                  "get",
+                  "submit",
+                  "status",
+                  "cancel",
+                  "import",
+                  "update",
+                  "export",
+                  "captions",
+                  "caption_tracks",
+                  "caption_export",
+                  "caption_update",
+                  "caption_add",
+                  "caption_toggle"
+                ]
+              },
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "transcriptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "jobId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "requestId": {
+                "type": "string",
+                "pattern": "^[\\w-]{1,100}$"
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "language": {
+                "type": "string",
+                "maxLength": 35
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "expectedTranscriptRevision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "expectedVersionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[\\w-]{1,100}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20000
+                    },
+                    "start": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 86400
+                    },
+                    "end": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 86400
+                    },
+                    "speaker": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "words": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "start": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 86400
+                          },
+                          "end": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 86400
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "start",
+                          "end"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 5000
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 20000
+              },
+              "subtitles": {
+                "type": "string",
+                "maxLength": 2000000
+              },
+              "format": {
+                "enum": [
+                  "txt",
+                  "srt",
+                  "vtt",
+                  "json"
+                ]
+              },
+              "compositionPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "timelineStart": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "sourceStart": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "sourceEnd": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "playbackRate": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 8
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "captionSettings": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "enum": [
+                      "bar",
+                      "clean",
+                      "outline",
+                      "yellow",
+                      "card",
+                      "cinema"
+                    ]
+                  },
+                  "position": {
+                    "enum": [
+                      "bottom",
+                      "center",
+                      "top"
+                    ]
+                  },
+                  "scale": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  },
+                  "pacing": {
+                    "enum": [
+                      "sentence",
+                      "word"
+                    ]
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "remove": {
+                "type": "boolean"
+              },
+              "textKind": {
+                "enum": [
+                  "text",
+                  "caption"
+                ]
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "models"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "sources"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "list"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "get"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "transcriptId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "submit"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "sourcePath",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "jobId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "cancel"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "jobId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "import"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "sourcePath",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "update"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "transcriptId",
+                  "expectedTranscriptRevision",
+                  "segments",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "export"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "transcriptId",
+                  "format"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "captions"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "transcriptId",
+                  "expectedTranscriptRevision",
+                  "compositionPath",
+                  "timelineStart",
+                  "sourceStart",
+                  "sourceEnd",
+                  "playbackRate",
+                  "expectedRevision",
+                  "expectedVersionId",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "caption_tracks"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "compositionPath"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "caption_export"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "compositionPath",
+                  "format"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "caption_update"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "transcriptId",
+                  "compositionPath",
+                  "expectedRevision",
+                  "expectedVersionId",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "caption_toggle"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "compositionPath",
+                  "visible",
+                  "expectedRevision",
+                  "expectedVersionId",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "enum": [
+                      "caption_add"
+                    ]
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "compositionPath",
+                  "expectedRevision",
+                  "expectedVersionId",
+                  "requestId"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "list"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "get"
+                ]
+              }
+            },
+            "required": [
+              "assetId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "import"
+                ]
+              }
+            },
+            "required": [
+              "requestId",
+              "sourcePath"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "update"
+                ]
+              }
+            },
+            "required": [
+              "assetId",
+              "changes"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "generate"
+                ]
+              }
+            },
+            "required": [
+              "requestId",
+              "model",
+              "modality",
+              "prompt"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "jobs"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "jobId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "cancel"
+                ]
+              }
+            },
+            "required": [
+              "jobId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "retry_save"
+                ]
+              }
+            },
+            "required": [
+              "jobId",
+              "requestId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "resume"
+                ]
+              }
+            },
+            "required": [
+              "jobId",
+              "requestId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "import_to_project"
+                ]
+              }
+            },
+            "required": [
+              "projectId",
+              "requestId",
+              "assetId",
+              "versionId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "read"
+                ]
+              }
+            },
+            "required": [
+              "assetId",
+              "versionId"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "brand_kit"
+                ]
+              }
+            },
+            "required": [
+              "brandKit"
+            ],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "transcript"
+                ]
+              }
+            },
+            "required": [
+              "transcript"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_assets",
+      "title": "OpenMotion · Asset Library",
+      "description": "Manage reusable workspace assets independently of film projects. list/get read images, video and audio, immutable versions and generation provenance. import copies a real local file (max 500 MB); generate uses the configured Model Gateway and returns a job, not finished media. First inspect providers/models through openmotion_media_use. Use stable requestId for import/generate/import_to_project, poll the original job with status, and never automatically resubmit a paid request. Project media generation also saves to this library. jobs/status include those new tasks. When savePending is true, retry_save with jobId and a stable requestId saves retained local outputs without another model request. assetId + parentVersionId creates another version; references pin exact versions: image models with supportsImageReference edit with up to maxInputImages references (default one; local Codex and OpenDesign account editing take one), and video models that publish maxInputImages take one first-frame reference. update can rename, move to trash, restore from trash or select a current version; older bytes remain. import_to_project copies a pinned version into an explicit project using its normal import/history protections; it never places it on the timeline. Use resume with the original jobId and a stable requestId to check a failed/interrupted Cloud task or account image task with a known remoteId, without uploading inputs or submitting another paid generation. Cancelled jobs and confirmed remote failures cannot resume. Use retry_save only for retained local outputs (savePending); regeneration is a separate paid request requiring authorization. Studio offers Check original task for Cloud jobs and Continue download for account images. Account image recovery reuses the original prompt/model and remote task; draft edits apply only to a new generation. Partial files resume only with verified asset identity, local checksum and strong ETag; otherwise the same image downloads from zero. Account video/audio recovery is not supported. Reference counts follow the selected model before any reference file is read; there is no fixed library count ceiling. Local Codex/account editing remains one image, video remains one first frame, and project referenceAsset remains image-only. Generated assets, imported project media and composition edits remain separate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "list",
+              "get",
+              "import",
+              "update",
+              "generate",
+              "jobs",
+              "status",
+              "cancel",
+              "retry_save",
+              "resume",
+              "import_to_project"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[\\w-]{1,100}$"
+          },
+          "assetId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "versionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "parentVersionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "jobId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Readable display name: preserve meaningful user/source names; for generated, derived or unnamed media use content plus optional purpose, in the project namingLanguage. Supply with generate/import; import_to_project defaults to the saved library name and accepts a name only for explicit renames or missing-name repairs. Keep UUIDs in IDs and the full prompt in prompt."
+          },
+          "sourcePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "modality": {
+            "enum": [
+              "image",
+              "video",
+              "audio"
+            ]
+          },
+          "source": {
+            "enum": [
+              "upload",
+              "generated"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "trash": {
+            "type": "boolean"
+          },
+          "sort": {
+            "enum": [
+              "newest",
+              "oldest",
+              "name"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "mode": {
+            "enum": [
+              "text-to-image",
+              "text-to-video",
+              "text-to-audio",
+              "text-to-speech"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                },
+                "versionId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                }
+              },
+              "required": [
+                "assetId",
+                "versionId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Pinned image versions in prompt order. The selected model limits the count: image edits up to its maxInputImages; video models with maxInputImages take one first frame."
+          },
+          "conversationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "changes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "trashed": {
+                "type": "boolean"
+              },
+              "currentVersionId": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_project_archive",
+      "title": "OpenMotion · Project Archive",
+      "description": "Share editable projects offline as ZIP packages. List projects first with openmotion_get_project. Export explicit projectIds or all=true; optionally pin expectedRevisions. Validates the finished ZIP with the same rules as import before returning an immutable local ZIP path and download URL with current sources, local assets, fonts and Studio editing metadata. Excludes credentials, conversations, history, caches and renders. Import an absolute local ZIP sourcePath, either an OpenMotion package or a HyperFrames composition folder with index.html; hyperframes.json, meta.json or project.json markers are supported and optional for index-only compositions. Validate paths, sizes, checksums and native composition structure before adding independent projects; never overwrite or automatically open them. Stable requestId deduplicates retries. Limits: 500 MB archive and expanded content, 5000 files, 100 projects. Remote URLs remain external dependencies; importing does not fetch them or run package scripts.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "export",
+              "import"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[\\w-]{1,100}$"
+          },
+          "projectIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+            }
+          },
+          "all": {
+            "type": "boolean"
+          },
+          "expectedRevisions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "sourcePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "action",
+          "requestId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_manage_project",
+      "title": "OpenMotion · Manage Project",
+      "description": "Review comments: action=comments with operation=list returns complete raw comment records (IDs, text, status, revisions, anchors and annotation vectors) and current sourceRevision. Read original HTML/CSS/JS separately with openmotion_get_project file requests, following file.nextOffset until null; element text is only an excerpt and annotations are not screenshots. create requires text, anchor and expectedRevision from the current saved project. Anchors identify project/frame/element scope, compositionPath, composition-local time and optional element metadata. Frame/element anchors may include annotation with version=1, coordinateSpace=normalized, captured width/height and bounded pen/rectangle/ellipse/arrow/text marks; normalized coordinates refer to the captured frame. update changes text or status=open|resolved; delete removes one comment. Both require commentId and expectedCommentRevision from list. All comment writes require a stable requestId. Comments preserve their original sourceRevision independently of video edits; recheck stale targets before editing. No comment action edits or exports video. Manage an explicit local project without switching the editor. info returns its saved title, absolute directory and server platform. rename requires title, expectedTitle from info and a stable requestId; concurrent name changes fail. duplicate requires a stable requestId, accepts title and expectedRevision, and creates an independent project/session from the current portable source, local assets and Studio edits using the archive validation service. trash moves a project to the recoverable Trash, restore brings it back, and delete permanently removes a project after it has been trashed; all mutations require a stable requestId and return the active project fallback. It excludes credentials, conversations, history and renders and shares ZIP size limits. Retries return the same result. reveal opens the project location in the server machine’s file manager (Finder on macOS); it accepts no arbitrary path. Clipboard copying is a client action using info.path. List projects first with openmotion_get_project; use trashed=true to find restorable projects. Keep at least one project outside Trash.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "expectedCommentRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "enum": [
+                  "project",
+                  "frame",
+                  "element"
+                ]
+              },
+              "compositionPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "time": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "annotation": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "const": 1
+                  },
+                  "coordinateSpace": {
+                    "const": "normalized"
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 16384
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 16384
+                  },
+                  "marks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "pen",
+                            "rectangle",
+                            "ellipse",
+                            "arrow",
+                            "text"
+                          ]
+                        },
+                        "points": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1000,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "y": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "points"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "version",
+                  "coordinateSpace",
+                  "width",
+                  "height",
+                  "marks"
+                ],
+                "additionalProperties": false
+              },
+              "element": {
+                "type": "object",
+                "properties": {
+                  "handle": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "sourceFile": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "tagName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "hfId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "domId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "selector": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "selectorIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "box": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": -10000000,
+                        "maximum": 10000000
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": -10000000,
+                        "maximum": 10000000
+                      },
+                      "width": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      },
+                      "height": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000000
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "handle",
+                  "sourceFile",
+                  "label",
+                  "tagName"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scope",
+              "compositionPath"
+            ],
+            "additionalProperties": false
+          },
+          "action": {
+            "enum": [
+              "comments",
+              "info",
+              "rename",
+              "duplicate",
+              "reveal",
+              "trash",
+              "restore",
+              "delete"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[\\w-]{1,100}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "action",
+          "projectId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_media_use",
+      "title": "OpenMotion · Media Use",
+      "description": "Discover configured media providers with inspect (refreshes account billing and returns advisory mediaEntitlement, normalized plan and hasBalance, never raw balances), read the selected provider guide with reference, then query models and schemas. The preferred route for NEW generation is openmotion_assets_use: supply the full model ID, generate into workspace Assets, poll the original jobId, inspect a pinned assetId/versionId, and import_to_project only when adopting a result. Credentials stay in the local service. Existing project-direct generation is retained as a COMPATIBILITY route: generate still requires explicit projectId, stable requestId, provider, provider-native model, modality and prompt; it returns queued, not media. Optional referenceAsset uses a project-relative image with a model that supports editing; it snapshots one PNG/JPEG/WebP under 2 MiB for OpenDesign account/Cloud or under 20 MB for other local adapters. Audio follows the selected model: speech uses text-to-speech, music and sound effects use text-to-audio; read its native input schema. Old jobs keep this Tool and their original projectId/jobId for status, cancel, retry_save or resume; do not regenerate them through another Tool. Project-direct results save to the library and original project paths; never import those files again. retry_save with the same jobId and stable requestId saves retained local outputs without invoking a model. Composition editing is separate. Use resume with the original jobId and a stable requestId to check a failed/interrupted Cloud task or account image task with a known remoteId, without uploading inputs or submitting another paid generation. Cancelled jobs and confirmed remote failures cannot resume. Use retry_save only for retained local outputs (savePending); regeneration is a separate paid request requiring authorization. Studio offers Check original task for Cloud jobs and Continue download for account images. Account image recovery reuses the original prompt/model and remote task; draft edits apply only to a new generation. Partial files resume only with verified asset identity, local checksum and strong ETag; otherwise the same image downloads from zero. Account video/audio recovery is not supported. Reference counts follow the selected model before any reference file is read; there is no fixed library count ceiling. Local Codex/account editing remains one image, video remains one first frame, and project referenceAsset remains image-only. No automatic paid fallback or resubmission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "inspect",
+              "reference",
+              "models",
+              "generate",
+              "status",
+              "cancel",
+              "retry_save",
+              "resume"
+            ],
+            "description": "inspect returns provider setup state and reference URIs; reference returns the selected provider guide; models discovers capabilities; generate submits a job; status reads that original job; cancel requests cancellation; retry_save retries only local saving; resume rechecks the original eligible failed Cloud task without another generation."
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$",
+            "description": "Required for reference and generate; optional provider filter for models. Read this provider reference before constructing model queries or generation inputs."
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "modality": {
+            "enum": [
+              "image",
+              "video",
+              "audio"
+            ]
+          },
+          "referenceAsset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Optional project-relative PNG/JPEG/WebP under 2 MiB for OpenDesign account/Cloud, or under 20 MB for other local adapters. Requires an image model with supportsImageReference. Snapshotted when queued; never changes the original image."
+          },
+          "mode": {
+            "enum": [
+              "text-to-image",
+              "text-to-video",
+              "text-to-audio",
+              "text-to-speech"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "refresh": {
+            "type": "boolean"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_list_templates",
+      "title": "OpenMotion · List Templates",
+      "description": "Index templates from the loaded local repository; NPM installations without repository catalog files read the latest OpenMotion hosted `main` catalog, while explicit CMS mode uses the configured publication. Returns source, indexPath (local JSONL, one summary per template), total and catalogVersion, not search results. Read or grep/jq the file to select a template, then call openmotion_get_template. Rows with shortForm=true are portrait works or original short video posts. Repository summaries include localSource paths and hosted entries do not expose local paths. No query or pagination arguments. For user requests to browse, compare or recommend OpenMotion catalog templates, call openmotion_open_preview with target=templates and follow its host page handoff in the same turn, unless the user requested text-only or no opening. Verify the library is visible before claiming it opened; if the host has no browser/panel, provide the real URL and state the limitation. Browsing does not authorize project creation, template-source downloads or export. Full discovery guidance is production/templates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_get_template",
+      "title": "OpenMotion · Get Template",
+      "description": "Read one exact template ID and its TEMPLATE.md guidance. Library Skill IDs are rejected; read them with openmotion_get_skill. Repository entries include localSource absolute paths and local motionDocument content; hosted catalog entries return motionDocument without localSource paths. Built-in examples resolve locally without a catalog request. Guidance-only examples remain distinct from editable Studio projects. Follow the returned workflowGuide: template means openmotion_create_project with projectType=template copies the editable project; recreate means openmotion-recreate rebuilds from the guidance package and its linked reference video. An explicit guideDraft can instead create this entry’s declared title/accent motion example; this does not reconstruct its reference film or change the default workflowGuide. Known IDs do not require listing first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "templateId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_list_skills",
+      "title": "OpenMotion · List Skills",
+      "description": "Index every library video Skill (for example de-AI copy, growth teardown, long-to-short), whether or not it is installed locally, to find a technique by scenario. Repository checkouts read library/skills; NPM installations without the repository read the latest hosted `main` catalog; CMS mode returns no Skills. Returns source, indexPath (local JSONL, one row per Skill with skillId, title, description, tags and optional repository/license/localSource), total and skillVersion, not search results. Read or grep/jq the file, then call openmotion_get_skill. No query or pagination arguments. Call openmotion_list_skills when the user asks which OpenMotion Skill, technique or recipe fits a video (for example de-AI copy, long-to-short clips, a growth teardown, a product launch or a holiday sale), asks to see or recommend Skills, or describes a recurring video format before you choose an approach; unlike template browsing, this last case lets you suggest Skills proactively. Search the index by scenario and usually recommend two or three matching Skills, each with its title and a one-line reason; keep skillId for your own openmotion_get_skill call instead of showing it to the user; offer one if only one fits and never pad the list. Let the user choose unless they asked you to proceed. Read the chosen Skill with openmotion_get_skill and follow its SKILL.md. Skills already installed in the host stay the first choice and need no listing. Listing, recommending or reading a Skill does not authorize project creation, downloads or export.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_get_skill",
+      "title": "OpenMotion · Get Skill",
+      "description": "Read one exact library Skill ID. Returns the complete SKILL.md in instructions and motionDocument.content plus a relative file inventory. Repository entries include the absolute localSource directory; hosted entries list objects[] with path, bytes, sha256 and a content-addressed URL instead of local paths, so download only the files SKILL.md references and verify them. Follow the instructions and create a natural_language project when needed; a Skill is not a template and cannot be applied or copied as one. Known IDs do not require listing first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skillId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "skillId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "openmotion_create_project",
+      "title": "OpenMotion · Create Project",
+      "description": "Create an independent editable native OpenMotion project from a prompt, an editable template ID or reference-video ID. The host Agent authors the film; creation does not generate a finished video. Persist requirements, namingLanguage and source, return project/session IDs and the initial content version. A requestId is required for safe retries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "projectType": {
+            "enum": [
+              "natural_language",
+              "template",
+              "reference_video"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "requirements": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "namingLanguage": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50,
+            "description": "BCP 47 language for newly assigned asset names. Choose explicit user preference, otherwise initial brief language, otherwise interface language. Saved once; existing meaningful names remain unchanged."
+          },
+          "sessionId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "templateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "guideDraft": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              }
+            },
+            "required": [
+              "title",
+              "accent"
+            ],
+            "description": "Optional title and accent for this catalog entry’s own authored motion-guide example. Creates that canvas example with native Variables, not a reconstruction of its reference film. Requires projectType=template and templateId."
+          },
+          "referenceVideoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "referenceUrl": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "requestId",
+          "projectType",
+          "title",
+          "requirements"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_open_preview",
+      "title": "OpenMotion · Open Preview",
+      "description": "For video production, action=begin with explicit projectId, stable requestId and mode=create|modify creates a business work round silently before authoring. No production or editor action mounts an inline component. Open the editor only after the final authored video is ready for preview; after MP4 verification, prefer the host-native video preview (Codex: one final-reply embed). Use the separately discovered openmotion_show_video only if the host cannot preview the video; never combine both players for the same export. Once the requested video artifact exists, call action=complete_generation with workId, expectedRevision and expectedVersionId. This independently validates the completed artifact and records generation once, including background work, without saving, opening preview or rendering. Carry its workId through saves and the final export; begin does not open Studio or render. Explicit editor-only requests, unchanged template browsing and review flows do not begin a round. Prepare the named project in the shared editable Studio; this Tool does not open the host browser. Use target=templates for the template library or target=providers for Settings > Model providers without creating/selecting a project; target=templates accepts only action=open, embedded and presentation, while target=providers also accepts optional entry, and both return a page handoff without a project/version identity. Without projectId use only an explicitly bound OpenMotion session, never the global most-recent project. Follow previewHandoff to present the native panel and verify visibility plus latest content for first delivery and continued edits. Default foreground shows the active calling chat panel without switching chats; wait for return only when the host confirms that chat is inactive. A queued acknowledgment, hidden automation tab or markDeliverable does not complete delivery. Only an explicit show-now request uses presentation=now to permit switching for this turn. action=record_display records the current revision/version observation; queued or unverified content stays pending. Report a still-hidden panel as a display failure. action=record_review records evidence about a previously viewed frozen version without changing source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "enum": [
+              "project",
+              "templates",
+              "providers"
+            ]
+          },
+          "action": {
+            "enum": [
+              "open",
+              "record_review",
+              "record_display",
+              "begin",
+              "complete_generation"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "create",
+              "modify"
+            ]
+          },
+          "generation": {
+            "type": "boolean",
+            "description": "Begin defaults to a generation attempt. Set false only for export-only playback of already accepted content."
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "sessionId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "workId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "embedded": {
+            "type": "boolean"
+          },
+          "presentation": {
+            "enum": [
+              "foreground",
+              "background",
+              "now"
+            ],
+            "description": "Default foreground shows the calling chat panel when active and queues only while inactive, without switching chats. Use now only for an explicit request to display immediately in this turn; background skips presentation."
+          },
+          "entry": {
+            "enum": [
+              "agent_providers",
+              "agent_media_signed_out",
+              "agent_media_upgrade_free",
+              "agent_media_upgrade_go",
+              "agent_media_balance_low",
+              "agent_media_key_rejected",
+              "agent_media_handbook"
+            ],
+            "description": "Optional entry reason when target=providers (for example agent_media_signed_out, agent_media_upgrade_free, agent_media_upgrade_go, agent_media_balance_low, agent_media_key_rejected, agent_media_handbook); defaults to agent_providers."
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "objectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "pending",
+                  "unable_to_view"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              },
+              "source": {
+                "enum": [
+                  "agent",
+                  "user"
+                ]
+              }
+            },
+            "required": [
+              "objectId",
+              "versionId",
+              "conclusion",
+              "evidence",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "display": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "previewUrl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "visibility": {
+                "enum": [
+                  "visible",
+                  "queued",
+                  "hidden",
+                  "unavailable"
+                ],
+                "description": "Observed native panel visibility. Use queued only when the host confirms the calling chat is inactive; a queued acknowledgment alone is insufficient. Otherwise use hidden or unavailable and report the display failure."
+              },
+              "hostStatus": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "Host action acknowledgment, such as queued; independent of observed panel visibility."
+              },
+              "hostTabId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "Actual native host Tab ID, such as providerTabId; never the CUA wrapper id. A reuse hint, not proof of current visibility."
+              },
+              "contentVerified": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              }
+            },
+            "required": [
+              "revision",
+              "versionId",
+              "previewUrl",
+              "visibility",
+              "contentVerified",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_import_assets",
+      "title": "OpenMotion · Import Assets",
+      "description": "Persist a batch of real local attachments into this project, at most 500 MB (500000000 bytes) per file. Probe media or parse TTF/OTF/TTC/WOFF fonts and return per-item asset IDs, types, sizes, paths and errors. Fonts include actual family/weight/style and project-relative @font-face CSS; an optional licensePath is copied in the same version. Successful items survive other failures. Existing history is not overwritten. Import does not place media on the timeline. Reuse the same requestId/itemId to retry without duplicate assets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "sourcePath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "licensePath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "description": "Optional absolute path to the font license text; it must sit in the same directory as the font file, otherwise the item fails with FONT_LICENSE_NOT_BESIDE_FONT. Copied with a font only."
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "Readable display name. Preserve meaningful source names; name generated or unnamed assets by content and optional purpose in the project namingLanguage. Never use UUIDs or the full generation prompt."
+                }
+              },
+              "required": [
+                "itemId",
+                "sourcePath"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "requestId",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_get_project",
+      "title": "OpenMotion · Get Project",
+      "description": "Without projectId list projects in the current workspace, newest creation first, exactly five per page (except the last); use nextCursor. Set trashed=true to list projects in Trash instead. With projectId read that project, current revision/version, requirements, native file inventory, asset references and associated export state. file supports bounded UTF-8 reads; exportJobId reads a historical task. With workId read one fixed work round; includeVideo=true returns its verified media privately to the component. This does not switch Studio or create projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "sessionId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "trashed": {
+            "type": "boolean"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2097152
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "exportJobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "workId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "includeVideo": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_edit_project",
+      "title": "OpenMotion · Edit Project",
+      "description": "Optional canvas changes a native composition to a preset ratio with contain (letterbox) or cover (center crop), without stretching. Existing authored content stays grouped at its original design size; subsequent ratio changes reuse it. Supply files and/or canvas with expectedRevision and expectedVersionId. Save the host Agent's native text-file batch, optional assetNames display metadata and namingLanguage into the explicitly named project. Check both expectedRevision and expectedVersionId, commit all files or none, protect GUI writes, record one complete content version and let Studio refresh. Production saves with workId defer editor presentation until the final video is ready. Every save returns a version-bound previewHandoff: preserve the current chat by default, queue when inactive and confirm the latest content on return. An accepted queued preview may be reported as saved and waiting for return. Only an explicit show-now request permits presentation=now for this turn; background skips presentation. The service does not generate code. Read project/version again after conflicts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "canvas": {
+            "type": "object",
+            "properties": {
+              "compositionPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "ratio": {
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4"
+                ]
+              },
+              "fit": {
+                "enum": [
+                  "contain",
+                  "cover"
+                ]
+              }
+            },
+            "required": [
+              "compositionPath",
+              "ratio",
+              "fit"
+            ],
+            "additionalProperties": false
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "workId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "presentation": {
+            "enum": [
+              "foreground",
+              "background",
+              "now"
+            ],
+            "description": "Default foreground shows the calling chat panel when active and queues only while inactive, without switching chats. Use now only for an explicit request to display immediately in this turn; background skips presentation."
+          },
+          "requirements": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "namingLanguage": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50,
+            "description": "Set a missing project naming language; change an existing value only on explicit user request. Does not translate existing names."
+          },
+          "assetNames": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "path",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Metadata-only display names for existing media or fonts. Paths, IDs and composition references stay unchanged. Explicit renames or missing-name repairs only."
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "requestId",
+          "expectedRevision",
+          "expectedVersionId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_export_request",
+      "title": "OpenMotion · Export Request",
+      "description": "Queue a background MP4 of the explicit project version and immutable source/media snapshot. Optional compositionPath exports an existing scene instead of index.html. Automatically lint and fully technically verify the result. Return jobId; read progress/results with openmotion_get_project exportJobId. Export does not open the editor or complete an outstanding editable-preview handoff; follow openmotion_open_preview separately for creation/edit delivery. Repeated requestId returns the original task. action=record_review only records actual playback/visual/audio evidence for an existing job; it never starts another render.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "request",
+              "record_review"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "workId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "versionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "compositionPath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Optional existing HTML composition to export; defaults to index.html. Uses the same immutable project snapshot and native render engine."
+          },
+          "audio": {
+            "enum": [
+              "required",
+              "silent",
+              "optional"
+            ]
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "objectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "versionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "pending",
+                  "unable_to_view"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8000
+              },
+              "source": {
+                "enum": [
+                  "agent",
+                  "user"
+                ]
+              }
+            },
+            "required": [
+              "objectId",
+              "versionId",
+              "conclusion",
+              "evidence",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "projectId",
+          "requestId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_list_versions",
+      "title": "OpenMotion · List Versions",
+      "description": "List consistent project content snapshots, not individual file save counts. Return current-version identity and five snapshots per page with a cursor for older pages, including stable IDs, vN labels, source, summary and restorability. Five is a page size, not a retention limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_restore_version",
+      "title": "OpenMotion · Restore Version",
+      "description": "Restore the explicitly selected project snapshot as a NEW version. Restoring v3 while current is v5 produces v6 with v3 content; v4 and v5 remain. Check current version/revision, restore native source, styles, timing and retained media together, and reject missing historical resources without changing the current project. Returns the same previewHandoff as a source edit; explicit background requests use presentation=background.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "versionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "presentation": {
+            "enum": [
+              "foreground",
+              "background",
+              "now"
+            ],
+            "description": "Default foreground shows the calling chat panel when active and queues only while inactive, without switching chats. Use now only for an explicit request to display immediately in this turn; background skips presentation."
+          }
+        },
+        "required": [
+          "projectId",
+          "requestId",
+          "versionId",
+          "expectedRevision",
+          "expectedVersionId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_export_cancel",
+      "title": "OpenMotion · Export Cancel",
+      "description": "Cancel the specified export owned by this project. Distinguish cancellation accepted/cancelling from a confirmed cancelled terminal state. A completed task stays completed. Cancellation does not restore source, delete older results or promise a refund. Stopping a host conversation does not automatically call this tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^(project|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "jobId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "projectId",
+          "requestId",
+          "jobId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_design_catalog",
+      "title": "OpenMotion · Design Catalog",
+      "description": "Read-only discovery for Design Studio HTML scenarios (prototype, deck, document, web-clone, live-artifact, webgl), starter templates, design systems (DESIGN.md + tokens.css), design Skills and craft rules. Read openmotion://workflow/design/start and the chosen scenario guide before authoring a new design project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "list_scenarios",
+              "list_templates",
+              "get_template",
+              "list_skills",
+              "get_skill",
+              "list_design_systems",
+              "get_design_system",
+              "get_craft"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Template, skill, design-system or craft document id."
+          },
+          "scenario": {
+            "enum": [
+              "prototype",
+              "mobile-app",
+              "deck",
+              "document",
+              "web-clone",
+              "live-artifact",
+              "webgl"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "referencePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_design_project",
+      "title": "OpenMotion · Design Project",
+      "description": "Create, inspect, organize, preview, open in a local app, export (zip, open-design round-trip zip, standalone html, pdf, png, pptx) and import (Open Design / Claude Design / OpenMotion ZIP or folder) HTML Design Studio projects. Call action=open after editing so the user gets the live previewUrl and Studio editorUrl. Export with outputPath writes the artifact to disk; delete requires the project to be in Trash first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "create",
+              "list",
+              "get",
+              "rename",
+              "duplicate",
+              "trash",
+              "restore",
+              "delete",
+              "open",
+              "open_in",
+              "export",
+              "import"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "scenario": {
+            "enum": [
+              "prototype",
+              "mobile-app",
+              "deck",
+              "document",
+              "web-clone",
+              "live-artifact",
+              "webgl"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "templateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "designSystemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "trashed": {
+            "type": "boolean"
+          },
+          "editorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Local app id for open_in (cursor, vscode, windsurf, zed, antigravity, webstorm, xcode, finder, terminal, warp)."
+          },
+          "format": {
+            "enum": [
+              "zip",
+              "open-design",
+              "html",
+              "pdf",
+              "png",
+              "pptx"
+            ]
+          },
+          "versionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "filePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "outputPath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Optional local destination path for export."
+          },
+          "sourcePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Local ZIP file or project folder path for import."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_design_edit",
+      "title": "OpenMotion · Design Edit",
+      "description": "Read and edit files in an HTML Design Studio project with revision protection and version history. Always read the project first (openmotion_design_project action=get) to obtain current expectedRevision. Every action=write atomically persists files and creates a new immutable vN version snapshot. action=restore_version restores an older snapshot as a NEW version without erasing history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "read_file",
+              "write",
+              "list_versions",
+              "restore_version"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50000000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500000
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "deletes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "versionId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "action",
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_design_comments",
+      "title": "OpenMotion · Design Comments",
+      "description": "List, create, resolve/update and delete element or region review annotations on an HTML Design Studio project. When revising from user annotations, call action=list for full anchors, read and edit only the marked elements via openmotion_design_edit, then mark each addressed comment status=resolved using its commentRevision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "list",
+              "create",
+              "update",
+              "delete"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "commentId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+          },
+          "expectedCommentRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "filePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "viewport": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "desktop",
+                      "tablet",
+                      "mobile"
+                    ]
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 16384
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 16384
+                  }
+                },
+                "required": [
+                  "id",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              },
+              "slideIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "element": {
+                "type": "object",
+                "properties": {
+                  "selector": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "elementId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "tagName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "htmlHint": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "box": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      "width": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "height": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "selector",
+                  "tagName",
+                  "label",
+                  "box"
+                ],
+                "additionalProperties": false
+              },
+              "region": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              },
+              "annotation": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "filePath",
+              "viewport"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "action",
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_create",
+      "title": "OpenMotion · Create Game",
+      "description": "Create a draft playable web game in the connected local workspace. Returns GameCreated and a complete Agent brief. Follow openmotion://workflow/game/start; Multiplayer shooter or 3d briefs scaffold the offline 1–4 player co-op kit with animated CC0 characters. This does not run an Agent or publish.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "multiplayer": {
+            "type": "boolean"
+          },
+          "genre": {
+            "enum": [
+              "shooter",
+              "platformer",
+              "story",
+              "casual",
+              "racing",
+              "horror",
+              null
+            ]
+          },
+          "style": {
+            "enum": [
+              "pixel",
+              "minimal",
+              "ascii",
+              "voxel",
+              "anime",
+              "3d",
+              null
+            ]
+          },
+          "setting": {
+            "enum": [
+              "medieval",
+              "cyberpunk",
+              "retro",
+              "modern",
+              "space",
+              "fantasy",
+              null
+            ]
+          },
+          "orientation": {
+            "enum": [
+              "landscape",
+              "portrait"
+            ]
+          }
+        },
+        "required": [
+          "prompt",
+          "multiplayer"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_get",
+      "title": "OpenMotion · Get Game",
+      "description": "Read a GameCard and its file inventory in this workspace. Templates are read-only; remix through the local market before editing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_read_file",
+      "title": "OpenMotion · Read Game File",
+      "description": "Read a game-relative UTF-8 source file, at most 8 MiB. Paths cannot traverse or follow symlinks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_write_files",
+      "title": "OpenMotion · Write Game Files",
+      "description": "Write 1–100 UTF-8 game source files, at most 8 MiB per batch, in a workspace-owned game. Never writes template files or metadata. Editing a ready/published game changes it to building. Source files are directly shared with local play.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "files"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_update_meta",
+      "title": "OpenMotion · Update Game Metadata",
+      "description": "Update an owned game title, description, controls, existing project-relative cover image (at least 960x540 and 16:9 ±5%) and per-locale i18n. Locale fields merge with saved translations; omitted fields and lifecycle status are preserved. Set concise metadata, zh-CN translations and a cover from openmotion_game_capture_cover before publication. Never edits template metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "controls": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "cover": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "i18n": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "controls": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_capture_cover",
+      "title": "OpenMotion · Capture Game Cover",
+      "description": "Server-owned headless Chrome captures only the owned game canvas or #game root at 1280x720 to assets/cover.png and sets metadata. Never opens or controls the user browser/desktop/profile. Optional room and bounded key/mouse/wait actions; multiplayer clients join the room and conventional #start is clicked automatically. delayMs is 0–10000. Requires local Chrome and loopback permission; no downloads or internet requests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "room": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "actions": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "key"
+                      ]
+                    },
+                    "key": {
+                      "type": "string",
+                      "maxLength": 32
+                    },
+                    "event": {
+                      "enum": [
+                        "down",
+                        "up",
+                        "press"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "key"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "mouse"
+                      ]
+                    },
+                    "event": {
+                      "enum": [
+                        "move",
+                        "down",
+                        "up",
+                        "click"
+                      ]
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1280
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 720
+                    },
+                    "selector": {
+                      "type": "string",
+                      "pattern": "^#[a-zA-Z][a-zA-Z0-9_-]{0,79}$"
+                    },
+                    "button": {
+                      "enum": [
+                        "left",
+                        "middle",
+                        "right"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "event"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "wait"
+                      ]
+                    },
+                    "ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "ms"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "delayMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_playtest",
+      "title": "OpenMotion · Playtest Game",
+      "description": "Server-owned headless Chrome with SwiftShader runs 1–4 isolated clients in one room, auto-starts conventional #start after join, and applies scripts[i] key/mouse/wait inputs concurrently. Before any clicks or scripts, asserts every multiplayer client auto-joins within 5 seconds via the room socket or __omGame. Returns console errors, failed requests, game-only screenshot paths, RAF fps estimate, roomJoined and playerCount for each client. When window.__omGame is present, reads authoritative snapshots and reports pass/fail assertions for player count, phase, scripted net movement (default >0.5 units) and horizontal overflow at 390x844. Missing hooks fail authoritative assertions; omitted scripts use a short W movement for every client. Persists screenshots under game assets/playtests. No user browser/desktop/profile; no arbitrary JS or internet requests. durationMs is the minimum observation period; bounded script waits can extend it. GPU, audio, touch and human fun acceptance remain separate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "clients": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "scripts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "key"
+                        ]
+                      },
+                      "key": {
+                        "type": "string",
+                        "maxLength": 32
+                      },
+                      "event": {
+                        "enum": [
+                          "down",
+                          "up",
+                          "press"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "key"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "mouse"
+                        ]
+                      },
+                      "event": {
+                        "enum": [
+                          "move",
+                          "down",
+                          "up",
+                          "click"
+                        ]
+                      },
+                      "x": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1280
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 720
+                      },
+                      "selector": {
+                        "type": "string",
+                        "pattern": "^#[a-zA-Z][a-zA-Z0-9_-]{0,79}$"
+                      },
+                      "button": {
+                        "enum": [
+                          "left",
+                          "middle",
+                          "right"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "event"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "wait"
+                        ]
+                      },
+                      "ms": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "ms"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000
+          },
+          "room": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "movementThreshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "expectedPhase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "clients",
+          "durationMs"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_simulate",
+      "title": "OpenMotion · Simulate Game Rules",
+      "description": "Run deterministic logic.js in the existing bounded GameRuntime without a browser or file writes. players 1–4; scripts may be idle, game-provided reference, or one route per player (inclusive fromTick/toTick/action entries repeated each tick). Optional exports referenceRoute(playerIndex) and summarize(state) supply routes and compact summaries. Returns final over/winners/tick and at most 100 timeline snapshots. Before publication verify reference wins and idle loses; neither proves rendering or human balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "players": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "scripts": {
+            "oneOf": [
+              {
+                "enum": [
+                  "idle",
+                  "reference"
+                ]
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        "idle",
+                        "reference"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 1000,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fromTick": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10000
+                          },
+                          "toTick": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10000
+                          },
+                          "action": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "required": [
+                          "fromTick",
+                          "toTick",
+                          "action"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "maxTicks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "id",
+          "players",
+          "scripts",
+          "maxTicks"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_trailer",
+      "title": "OpenMotion · Game Trailer",
+      "description": "Start or read a persistent background gameplay-to-trailer job for a ready/published local game, including built-in templates. Records three real 5-second headless gameplay clips, creates a standard editable native Motion project, and renders/verifies a roughly 19-second silent MP4 through the existing export pipeline. Returns GameTrailer with status/progress/clips/projectId/videoUrl or a clear failure; interrupted jobs become failed on restart and existing clips are preserved. Active starts coalesce; starting a terminal job records a fresh run. Does not publish, download dependencies, use the user browser, or modify bundled templates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "action": {
+            "enum": [
+              "start",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_validate",
+      "title": "OpenMotion · Validate Game",
+      "description": "Check index.html and optional client.js for allowed external CDN hosts; block multiplayer room-code inputs and Join room buttons, warn when the client never reads ?room=, and multiplayer logic.js named exports/determinism; dry-run 50 ticks with two players and JSON views. Returns non-blocking warnings for a missing cover or fewer than 20 approximate changed kit logic lines, plus a reminder per missing design/plan.md, design/assets.csv and design/verification.md. Use openmotion_game_playtest for headless multiplayer evidence; this does not prove gameplay quality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_set_status",
+      "title": "OpenMotion · Set Game Status",
+      "description": "Set a workspace game to building, ready or failed. Ready alone does not establish validation or publication.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          },
+          "status": {
+            "enum": [
+              "building",
+              "ready",
+              "failed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "openmotion_game_publish",
+      "title": "OpenMotion · Publish Game",
+      "description": "Revalidate and list a workspace game in the local game market. Requires authorized local publication. Returns three short nextSteps prompts derived from design/plan.md when available, playUrl, non-blocking warnings for a prompt-like title or missing cover and, for multiplayer, roomInviteUrlPattern. No internet hosting; room simulation is ephemeral in one local process and starts after join/start. Joined messages include a session reconnectToken: return it on join within 30 seconds to reclaim a disconnected seat; running rooms accept late joins up to maxPlayers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,100}$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
