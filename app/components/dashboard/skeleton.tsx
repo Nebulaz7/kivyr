@@ -8,8 +8,14 @@ export function DashboardSkeleton() {
       </header>
 
       <div className="space-y-4 p-6">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {Array.from({ length: 6 }).map((_, i) => (
+        <div className="rounded-lg border border-neutral-200 p-6">
+          <div className="h-3 w-16 animate-pulse rounded bg-neutral-100" />
+          <div className="mt-4 h-12 w-64 animate-pulse rounded bg-neutral-100" />
+          <div className="mt-4 h-4 w-40 animate-pulse rounded bg-neutral-100" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="rounded-lg border border-neutral-200 p-3">
               <div className="h-3 w-16 animate-pulse rounded bg-neutral-100" />
               <div className="mt-3 h-5 w-24 animate-pulse rounded bg-neutral-100" />

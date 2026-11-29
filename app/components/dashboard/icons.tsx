@@ -80,3 +80,16 @@ export function IconCandles({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Diagonal trend arrow: up for gains, down for losses. */
+export function IconTrend({ up, className }: IconProps & { up: boolean }) {
+  return (
+    <svg {...base} className={className} strokeWidth={2}>
+      {up ? (
+        <path d="M7 17 17 7M17 7H9M17 7v8" />
+      ) : (
+        <path d="M7 7l10 10M17 17H9M17 17V9" />
+      )}
+    </svg>
+  );
+}

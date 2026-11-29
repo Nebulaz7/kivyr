@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { revokeAgentToken, updateSettings } from "./actions";
 import { fmtClock, fmtDay } from "../dashboard/format";
+import { btnGhost, btnPrimary, Card, inputClass, PageHeader } from "@/components/dashboard/ui";
+import { IconConnect } from "@/components/dashboard/icons";
 
 /**
  * Account settings and agent access. Both live here because they are the two
@@ -19,14 +21,9 @@ export default function SettingsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-10">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
-        <Link href="/dashboard" className="text-sm text-neutral-600 hover:text-neutral-900">
-          ← Back to desk
-        </Link>
-      </div>
-      <Suspense fallback={<p className="mt-6 text-sm text-neutral-500">Loading settings…</p>}>
+    <main className="flex-1">
+      <PageHeader title="Settings" />
+      <Suspense fallback={<Skeleton />}>
         <SettingsBody searchParams={searchParams} />
       </Suspense>
     </main>
@@ -47,7 +44,7 @@ async function SettingsBody({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const user = await getCurrentUser();
+  await getCurrentUser();
   const params = await searchParams;
 
   const supabase = await createServerSupabase();
@@ -68,35 +65,30 @@ async function SettingsBody({
   const errorMessage = typeof params.error === "string" ? params.error : null;
 
   return (
-    <div className="mt-6 flex flex-col gap-6">
-      <p className="text-sm text-neutral-600">
-        Signed in as <span className="font-medium text-neutral-900">{user.email ?? user.id}</span>
-      </p>
-
+    <div className="mx-auto w-full max-w-3xl space-y-4 p-6">
       {saved ? (
-        <p className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p className="rounded-md border border-emerald-600/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400">
           Saved.
         </p>
       ) : null}
       {errorMessage ? (
-        <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p
+          role="alert"
+          className="rounded-md border border-red-600/40 bg-red-500/10 px-3 py-2 text-sm text-red-400"
+        >
           {errorMessage}
         </p>
       ) : null}
 
       {accountRes.error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-400">
           Could not load settings: {accountRes.error.message}
         </p>
       ) : accountRes.data ? (
-        <section className="rounded-lg border border-neutral-200 p-4">
-          <h2 className="text-sm font-medium text-neutral-900">Realism</h2>
-          <p className="mt-1 text-xs text-neutral-500">
-            Snapshotted onto every order, so changing them never rewrites history.
-          </p>
-          <form action={updateSettings} className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="text-neutral-700">Slippage (bps)</span>
+        <Card title="Realism">
+          <form action={updateSettings} className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-sm">
+              <span className="text-neutral-500">Slippage (bps)</span>
               <input
                 type="number"
                 name="slippage_bps"
@@ -104,14 +96,11 @@ async function SettingsBody({
                 max={1000}
                 step={1}
                 defaultValue={accountRes.data.slippage_bps}
-                className="rounded-md border border-neutral-300 px-3 py-2 font-mono text-sm"
+                className={inputClass}
               />
-              <span className="text-xs text-neutral-400">
-                Buys fill above mid, sells below, by this much.
-              </span>
             </label>
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="text-neutral-700">Fee (bps)</span>
+            <label className="flex flex-col gap-1.5 text-sm">
+              <span className="text-neutral-500">Fee (bps)</span>
               <input
                 type="number"
                 name="fee_bps"
@@ -119,82 +108,78 @@ async function SettingsBody({
                 max={1000}
                 step={1}
                 defaultValue={accountRes.data.fee_bps}
-                className="rounded-md border border-neutral-300 px-3 py-2 font-mono text-sm"
+                className={inputClass}
               />
-              <span className="text-xs text-neutral-400">
-                Charged on notional, both directions.
-              </span>
             </label>
             <div className="sm:col-span-2">
-              <button
-                type="submit"
-                className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-inverse hover:bg-neutral-800"
-              >
-                Save settings
+              <button type="submit" className={btnPrimary}>
+                Save
               </button>
             </div>
           </form>
-        </section>
+        </Card>
       ) : (
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-neutral-500">
           No paper account yet. The signup trigger creates one; if this persists,
           migration 0007 has not been applied.
         </p>
       )}
 
-      <section className="rounded-lg border border-neutral-200 p-4">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-medium text-neutral-900">Agent tokens</h2>
-          <Link href="/link" className="text-xs text-neutral-500 hover:text-neutral-900">
-            Connect an agent →
+      <Card
+        title="Agents"
+        action={
+          <Link href="/link" className={`${btnGhost} gap-1.5`}>
+            <IconConnect className="size-4" />
+            Connect
           </Link>
-        </div>
-
+        }
+      >
         {tokenRes.error ? (
-          <p role="alert" className="mt-3 text-sm text-red-600">
-            Could not load tokens: {tokenRes.error.message}
+          <p role="alert" className="text-sm text-red-400">
+            Could not load agents: {tokenRes.error.message}
           </p>
         ) : tokens.length === 0 ? (
-          <p className="mt-3 text-sm text-neutral-500">
-            No agents yet. Run <code className="font-mono">kivyr login</code> in a terminal,
-            then approve the code here.
+          <p className="py-6 text-center font-mono text-xs uppercase tracking-wide text-neutral-400">
+            No agents connected
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-neutral-100 text-sm">
+          <ul className="divide-y divide-neutral-200">
             {tokens.map((token) => {
               const revoked = Boolean(token.revoked_at);
               return (
-                <li key={token.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                <li
+                  key={token.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-3"
+                >
                   <div className="min-w-0">
-                    <p className="flex items-center gap-2">
+                    <p className="flex items-center gap-2 text-sm">
                       <span className="font-medium text-neutral-900">{token.name}</span>
                       <span className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-xs text-neutral-600">
                         {token.token_prefix}…
                       </span>
                       {revoked ? (
-                        <span className="rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-700">
+                        <span className="rounded bg-red-500/10 px-1.5 py-0.5 text-xs text-red-400">
                           revoked
                         </span>
                       ) : (
-                        <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
+                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs text-emerald-400">
                           active
                         </span>
                       )}
                     </p>
-                    <p className="mt-0.5 text-xs text-neutral-400">
-                      created {fmtDay(token.created_at)} · last used{" "}
-                      {token.last_used_at ? fmtClock(token.last_used_at) : "never"}
+                    <p className="mt-1 font-mono text-[11px] text-neutral-500">
+                      {fmtDay(token.created_at)} ·{" "}
+                      {token.last_used_at ? fmtClock(token.last_used_at) : "never used"}
                     </p>
                   </div>
                   {revoked ? (
-                    <span className="text-xs text-neutral-400">revoked {fmtDay(token.revoked_at!)}</span>
+                    <span className="font-mono text-[11px] text-neutral-500">
+                      revoked {fmtDay(token.revoked_at!)}
+                    </span>
                   ) : (
                     <form action={revokeAgentToken}>
                       <input type="hidden" name="id" value={token.id} />
-                      <button
-                        type="submit"
-                        className="rounded-md border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700 hover:bg-neutral-50"
-                      >
+                      <button type="submit" className={btnGhost}>
                         Revoke
                       </button>
                     </form>
@@ -204,7 +189,24 @@ async function SettingsBody({
             })}
           </ul>
         )}
-      </section>
+      </Card>
+    </div>
+  );
+}
+
+function Skeleton() {
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-4 p-6">
+      {Array.from({ length: 2 }).map((_, i) => (
+        <div key={i} className="rounded-lg border border-neutral-200 p-4">
+          <div className="h-4 w-24 animate-pulse rounded bg-neutral-100" />
+          <div className="mt-4 space-y-3">
+            {Array.from({ length: 3 }).map((__, j) => (
+              <div key={j} className="h-9 w-full animate-pulse rounded bg-neutral-100" />
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { btnPrimary, inputClass } from "@/components/dashboard/ui";
 
 /**
  * Posts the typed code to the API, carrying the browser session's access token.
@@ -68,41 +69,30 @@ export function LinkForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
-      <label htmlFor="user-code" className="text-sm font-medium">
-        Code from your terminal
-      </label>
+    <form onSubmit={onSubmit} className="flex flex-col gap-3">
       <input
         id="user-code"
+        aria-label="Code from your terminal"
         required
         autoFocus
         autoComplete="one-time-code"
         value={code}
         onChange={(event) => setCode(event.target.value.toUpperCase())}
         placeholder="ABCD-2345"
-        className="rounded-md border border-neutral-300 px-3 py-2 font-mono text-lg tracking-widest outline-none focus:border-neutral-900"
+        className={`${inputClass} py-3 text-center text-lg tracking-[0.3em]`}
       />
 
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-400">
           {error}
         </p>
       ) : notice ? (
-        <p className="text-sm text-green-700">{notice}</p>
+        <p className="text-sm text-emerald-400">{notice}</p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="mt-1 rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-inverse hover:bg-neutral-800 disabled:opacity-50"
-      >
-        {busy ? "Approving…" : "Approve this agent"}
+      <button type="submit" disabled={busy} className={`${btnPrimary} w-full`}>
+        {busy ? "Approving…" : "Approve"}
       </button>
-
-      <p className="mt-2 text-xs text-neutral-500">
-        Approving gives that terminal an agent token. It can paper trade, but never
-        change your slippage, fees, or guardrails.
-      </p>
     </form>
   );
 }

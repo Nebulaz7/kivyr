@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth";
 import { LinkForm } from "./form";
+import { Card, PageHeader } from "@/components/dashboard/ui";
 
 /**
  * Device-login approval, the browser half of `npx kivyr login`.
@@ -10,28 +11,30 @@ import { LinkForm } from "./form";
  */
 export default function LinkPage() {
   return (
-    <main className="mx-auto w-full max-w-md px-6 py-16">
-      <h1 className="text-xl font-semibold tracking-tight">Connect an agent</h1>
-      <p className="mt-1 text-sm text-neutral-500">
-        Enter the code your terminal printed. Approving binds that CLI to this account.
-      </p>
-
-      <Suspense fallback={<p className="mt-8 text-sm text-neutral-500">Loading your session…</p>}>
-        <Approval />
-      </Suspense>
+    <main className="flex-1">
+      <PageHeader title="Connect" />
+      <div className="mx-auto w-full max-w-md p-6">
+        <Card title="Agent code">
+          <Suspense fallback={<Skeleton />}>
+            <Approval />
+          </Suspense>
+        </Card>
+      </div>
     </main>
   );
 }
 
 async function Approval() {
-  const user = await getCurrentUser();
+  await getCurrentUser();
+  return <LinkForm />;
+}
 
+function Skeleton() {
   return (
-    <div className="mt-8">
-      <p className="text-sm text-neutral-600">
-        Signed in as <span className="font-medium text-neutral-900">{user.email ?? user.id}</span>
-      </p>
-      <LinkForm />
+    <div className="space-y-3">
+      <div className="h-4 w-24 animate-pulse rounded bg-neutral-100" />
+      <div className="h-11 w-full animate-pulse rounded bg-neutral-100" />
+      <div className="h-9 w-full animate-pulse rounded bg-neutral-100" />
     </div>
   );
 }

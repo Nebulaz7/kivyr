@@ -14,6 +14,7 @@ import {
 } from "./format";
 import { EquityChart, type EquityPoint } from "@/components/dashboard/equity-chart";
 import { DashboardSkeleton } from "@/components/dashboard/skeleton";
+import { IconTrend } from "@/components/dashboard/icons";
 
 /**
  * The paper desk. Reads Supabase directly under RLS behind one Suspense
@@ -65,19 +66,29 @@ async function Dashboard() {
   const points = equityPoints(data.snapshots, Number(data.account.starting));
 
   const stats = [
-    { label: "Equity", value: fmtUsd(m.equity) },
     { label: "Cash", value: fmtUsd(m.cash) },
     { label: "Market value", value: fmtUsd(m.marketValue) },
     { label: "Unrealized", value: fmtSignedUsd(m.unrealized), tone: m.unrealized },
     { label: "Realized", value: fmtSignedUsd(m.realized), tone: m.realized },
-    { label: "Return", value: fmtSignedUsd(m.returnUsd), tone: m.returnUsd },
   ];
 
   return (
     <main className="flex-1">
       {topBar}
       <div className="space-y-4 p-6">
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <section className="rounded-lg border border-neutral-200 p-6">
+          <p className="text-[11px] uppercase tracking-wide text-neutral-500">Equity</p>
+          <p className="mt-2 font-display text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-none tracking-tight text-neutral-900">
+            {fmtUsd(m.equity)}
+          </p>
+          <div className={`mt-3 flex items-center gap-1.5 text-sm ${toneClass(m.returnUsd)}`}>
+            <IconTrend up={m.returnUsd >= 0} className="size-4" />
+            <span className="font-mono">{fmtSignedUsd(m.returnUsd)}</span>
+            <span className="font-mono text-neutral-500">({fmtPct(m.returnPct)})</span>
+          </div>
+        </section>
+
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="rounded-lg border border-neutral-200 p-3">
               <p className="text-[11px] uppercase tracking-wide text-neutral-500">{stat.label}</p>

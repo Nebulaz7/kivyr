@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { btnPrimary, btnGhost } from "@/components/dashboard/ui";
 
 /**
  * Approve / reject for a held live order.
@@ -54,13 +55,13 @@ export function LiveOrderActions({ orderId }: { orderId: string }) {
   }
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex flex-col items-end gap-1.5">
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => act("approve")}
           disabled={busy !== null}
-          className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+          className={`${btnPrimary} !px-3 !py-1 !text-xs`}
         >
           {busy === "approve" ? "Approving…" : "Approve"}
         </button>
@@ -68,12 +69,12 @@ export function LiveOrderActions({ orderId }: { orderId: string }) {
           type="button"
           onClick={() => act("reject")}
           disabled={busy !== null}
-          className="rounded-md border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+          className={`${btnGhost} !py-1 !text-xs`}
         >
           {busy === "reject" ? "Rejecting…" : "Reject"}
         </button>
       </div>
-      {error ? <span className="text-xs text-red-600">{error}</span> : null}
+      {error ? <span className="text-xs text-red-400">{error}</span> : null}
     </div>
   );
 }
