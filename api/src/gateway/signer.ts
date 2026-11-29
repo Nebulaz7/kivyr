@@ -45,6 +45,20 @@ export function loadOrCreateSigner(): { signer: Signer; created: boolean; path: 
     };
   }
 
+  // Never mint a key into a slot that is supposed to be occupied. A Gateway
+  // user is permanently bound to the public key it was created with, so
+  // generating a new one here would not "fix" a missing file -- it would orphan
+  // every wallet registered against the old key. Production sets
+  // KIVYR_REQUIRE_SIGNER=1 so a bad deploy fails loudly instead.
+  if (process.env.KIVYR_REQUIRE_SIGNER === "1") {
+    throw new Error(
+      `${SIGNER_KEY_PATH} is missing and KIVYR_REQUIRE_SIGNER=1.\n` +
+        `  Refusing to generate a new signer key: existing Gateway users are bound\n` +
+        `  to the key they were created with and would lose access to their wallets.\n` +
+        `  Restore the original signer-key.json into ${SECRETS_DIR}.`,
+    );
+  }
+
   const signer = generateSignerKeyPair();
   const file: SignerKeyFile = {
     signer_public_key: signer.publicKeyHex,

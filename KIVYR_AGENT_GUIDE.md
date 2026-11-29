@@ -42,13 +42,16 @@ agent, not the human.
 Login is a device flow, the same shape as `gh auth login`:
 
 ```bash
-npx kivyr login
+npx kivyr login --api https://kivyr-api.nocturnemarkets.tech
 ```
 
-It prints a short code (e.g. `2TTT-8ZVV`) and a URL (`http://localhost:3000/link`
-in dev). The human opens the URL, signs in with an emailed 6-digit code, types the
-code, and approves. The CLI then exchanges it for an **agent bearer token**
-(`kivyr_…`) and saves it to `~/.kivyr/config.json`.
+It prints a short code (e.g. `2TTT-8ZVV`) and a URL
+(`https://kivyr.vercel.app/link`). The human opens the URL, signs in with an
+emailed 6-digit code, types the code, and approves. The CLI then exchanges it for
+an **agent bearer token** (`kivyr_…`) and saves it to `~/.kivyr/config.json`.
+
+Running the API locally instead? Point `--api` at `http://localhost:8787`; that
+is the CLI's default when the flag is omitted.
 
 A human can approve more than one agent. Each agent gets its own token, and every
 paper session records which token opened it.
@@ -56,7 +59,7 @@ paper session records which token opened it.
 ### 2.2 Point your agent at the MCP endpoint
 
 ```bash
-npx kivyr connect
+npx kivyr connect --api https://kivyr-api.nocturnemarkets.tech
 ```
 
 This prints (and writes to `~/.kivyr/mcp.json`) the block your agent needs. Merge
@@ -67,14 +70,15 @@ the `kivyr` entry into your MCP config:
   "mcpServers": {
     "kivyr": {
       "type": "http",
-      "url": "http://localhost:8787/mcp",
+      "url": "https://kivyr-api.nocturnemarkets.tech/mcp",
       "headers": { "Authorization": "Bearer kivyr_…YOUR TOKEN…" }
     }
   }
 }
 ```
 
-- **Endpoint:** `POST {apiUrl}/mcp` — `http://localhost:8787/mcp` in dev.
+- **Endpoint:** `POST {apiUrl}/mcp` — `https://kivyr-api.nocturnemarkets.tech/mcp`
+  for the hosted service, `http://localhost:8787/mcp` when running it yourself.
 - **Auth:** `Authorization: Bearer kivyr_…`. A missing or wrong token returns
   `401 {"code":"UNAUTHORIZED"}`. There is no anonymous access.
 - **Transport:** Streamable HTTP, **stateless**. The server may be hit with any
@@ -360,10 +364,10 @@ price 12dp, qty 18dp) and nothing downstream re-rounds.
 
 ```bash
 # health
-curl -s http://localhost:8787/health
+curl -s https://kivyr-api.nocturnemarkets.tech/health
 
 # portfolio (one-shot JSON-RPC tools/call)
-curl -s -X POST http://localhost:8787/mcp \
+curl -s -X POST https://kivyr-api.nocturnemarkets.tech/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Authorization: Bearer kivyr_…" \
