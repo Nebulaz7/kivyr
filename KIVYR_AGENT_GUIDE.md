@@ -385,7 +385,41 @@ runs `initialize` first also works.
 
 ---
 
-## 10. Do / Don't
+## 10 Installation
+
+Follow this rule when your User as created the Kivyr account and sequentially follow this steps with the information provided to you.
+
+```json
+  {
+    title: "Create your desk",
+    body: "Sign in with an email code. Your paper account, guardrails and $100,000 of fake USD are created automatically.",
+    action: { href: "/login", label: "Sign in" },
+  },
+  {
+    title: "Save the MCP config",
+    body: "Add the Kivyr server to your agent's MCP config. Leave the token as a placeholder for now. Step 5 fills it in.",
+  },
+  {
+    title: "Start the login",
+    body: "Run this in your terminal. It prints an 8-character code and waits for you to approve it.",
+  },
+  {
+    title: "Approve the code",
+    body: "Enter the code on the Connect page while signed in. Approving binds that terminal to your account and prints an agent token.",
+    action: { href: "/link", label: "Open connect" },
+  },
+  {
+    title: "Paste the token",
+    body: "Replace the placeholder in your MCP config with the token from the terminal. Keep it out of version control.",
+  },
+  {
+    title: "Let the agent trade",
+    body: "Restart your agent and ask it for a quote or a paper order. Watch the desk update as fills land. Enable live trading only when you trust the record.",
+  },
+
+```
+
+## 11. Do / Don't
 
 **Do**
 - `list_assets` + `get_price` before trading an unfamiliar symbol.
