@@ -1,20 +1,11 @@
 @import "tailwindcss";
 
 /*
- * TEMPORARY night theme.
+ * TEMPORARY night theme for the dashboard.
  *
- * The screen is designed on light neutrals; a real brand theme (colors, type,
- * radii, iconography) is coming later and will replace this block wholesale.
+ * The screen is designed on light neutrals; a real brand theme is coming later.
  * Until then this flips the neutral and accent scales so the existing utility
- * classes render on a dark canvas without touching every component:
- *
- *   neutral-900  -> primary text on dark
- *   neutral-50   -> raised surface
- *   neutral-300  -> border
- *   emerald-50/700, red-50/700, amber-50/700 -> dark badge fills with light text
- *
- * `--color-inverse` is the one new token: it is the text colour on a light
- * primary button (`bg-neutral-900 text-inverse`).
+ * classes render on a dark canvas without touching every component.
  */
 :root {
   color-scheme: dark;
@@ -23,7 +14,6 @@
 }
 
 @theme {
-  /* Neutral scale, inverted for a dark canvas. */
   --color-neutral-50: #14181e;
   --color-neutral-100: #1a1f27;
   --color-neutral-200: #232a33;
@@ -36,10 +26,8 @@
   --color-neutral-900: #eef1f4;
   --color-neutral-950: #ffffff;
 
-  /* Text on a light (primary) surface, e.g. `bg-neutral-900 text-inverse`. */
   --color-inverse: #0b0d10;
 
-  /* Positive / negative / warning, dark-fill variants for badges and banners. */
   --color-emerald-50: #08241a;
   --color-emerald-200: #1f5c46;
   --color-emerald-400: #34d399;
@@ -72,31 +60,29 @@ body {
 }
 
 /* ==========================================================================
- * Landing page (temporary visual system)
+ * Landing page — light, minimal, geometric (Monad-like).
  *
- * Monad-ish: near-black canvas, one violet accent, hairline rules, mono
- * micro-labels, big tight display type, geometric line art. Everything here is
- * scoped under `.landing` so the dashboard's tokens above stay untouched.
+ * White canvas, ink type, hairline rules, mono micro-labels. No gradients, no
+ * glows, square corners. Scoped under `.landing`.
  * ========================================================================== */
 
 @theme {
-  --color-canvas: #07070a;
-  --color-surface: #0b0b10;
-  --color-raised: #12121a;
-  --color-line: #1d1d26;
-  --color-ink: #f4f3f8;
-  --color-muted: #8b8798;
-  --color-accent: #836ef9;
-  --color-accent-bright: #a896ff;
+  --color-canvas: #f4f3f7;
+  --color-surface: #ebe8f1;
+  --color-raised: #ffffff;
+  --color-line: #ded9e8;
+  --color-ink: #16121f;
+  --color-muted: #6b6577;
+  --color-accent: #6d4aff;
+  --color-accent-bright: #8b6dff;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 48s linear infinite;
   --animate-marquee-reverse: marquee-reverse 62s linear infinite;
-  --animate-orbit: orbit 80s linear infinite;
-  --animate-orbit-reverse: orbit-reverse 120s linear infinite;
-  --animate-beacon: beacon 2.6s ease-in-out infinite;
-  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-orbit: orbit 90s linear infinite;
+  --animate-orbit-reverse: orbit-reverse 130s linear infinite;
+  --animate-beacon: beacon 2.4s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -121,81 +107,84 @@ body {
 
 @keyframes beacon {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.72); }
-}
-
-@keyframes shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
-
-/* Faint film grain. A static SVG turbulence tile, no runtime cost. */
-.landing .grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Pointer-follow spotlight for cards. The component writes --mx/--my. */
-.landing .spotlight-card {
-  position: relative;
-  isolation: isolate;
-}
-
-.landing .spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 320ms ease;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(131, 110, 249, 0.16),
-    transparent 72%
-  );
-}
-
-.landing .spotlight-card:hover::before,
-.landing .spotlight-card:focus-within::before {
-  opacity: 1;
-}
-
-/* Softens both ends of the logo marquee. */
-.landing .edge-fade {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-}
-
-/* Shimmering hairline text, used once, for the hero eyebrow. */
-.landing .shimmer-text {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-muted) 20%,
-    var(--color-ink) 44%,
-    var(--color-accent-bright) 50%,
-    var(--color-ink) 56%,
-    var(--color-muted) 80%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Hero type rises in once, staggered. Pure CSS, no JS observers. */
-.landing .rise {
-  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  50% { opacity: 0.25; transform: scale(0.7); }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.landing .edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.landing .rise {
+  animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@layer components {
+  .btn-monad {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-monad:active { transform: scale(0.97); }
+  .btn-monad:disabled { pointer-events: none; opacity: 0.5; }
+
+  .btn-monad-primary {
+    color: #ffffff;
+    background:
+      radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.22) 100%),
+      #6d4aff;
+    box-shadow:
+      0 1px 2px rgba(30, 10, 80, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(40, 10, 100, 0.5),
+      0 0 0 1px #5a37e0,
+      0 8px 28px -8px rgba(109, 74, 255, 0.55);
+  }
+  .btn-monad-primary:hover {
+    background:
+      radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.3) 100%),
+      #7a5cff;
+    box-shadow:
+      0 1px 2px rgba(30, 10, 80, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -1px 0 rgba(40, 10, 100, 0.5),
+      0 0 0 1px #6d4aff,
+      0 10px 36px -6px rgba(109, 74, 255, 0.7);
+  }
+
+  .btn-monad-secondary {
+    color: #3a2c66;
+    background: #ffffff;
+    box-shadow:
+      0 1px 2px rgba(30, 10, 80, 0.06),
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 0 rgba(60, 30, 120, 0.05),
+      0 0 0 1px #ded9e8;
+  }
+  .btn-monad-secondary:hover { background: #ebe8f1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-monad:active { transform: none; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
