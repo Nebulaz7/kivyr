@@ -331,12 +331,16 @@ export async function requestLiveOrder(input: LiveOrderInput): Promise<LiveOrder
   const existing = await getLiveOrderRecordByIdempotencyKey(input.userId, idempotencyKey);
   if (existing) return toView(existing);
 
-  // 2. Only a live-tradeable defi listing can reach Gateway.
-  const asset = await findLiveAsset(input.symbol);
+  // 2. Only a live-tradeable defi spot listing can reach Gateway. Live perp
+  //    orders need a leverage field Gateway expects and we do not send yet, so
+  //    restricting to spot turns a would-be "invalid leverage" into an honest
+  //    refusal.
+  const asset = await findLiveAsset(input.symbol, { type: "spot" });
   if (!asset) {
     throw new LiveError(
       "ASSET_NOT_LIVE",
-      `${input.symbol} cannot be traded live. Pick a live-tradeable asset.`,
+      `${input.symbol} cannot be traded live. Live orders currently support ` +
+        "live-tradeable spot assets only.",
       { symbol: input.symbol },
     );
   }
@@ -493,12 +497,22 @@ async function executeLiveOrder(orderId: string): Promise<LiveOrderView> {
     });
 
     if (!quoted.placed.order_id) {
+      // Gateway reports why it refused the quote ("Insufficient balance", etc.)
+      // in `quote.issues`; surface it so the dashboard is actionable.
+      const issues = quoted.placed.quote?.issues;
+      const issueText = Array.isArray(issues)
+        ? issues.map((issue) => String(issue)).join("; ")
+        : issues
+          ? String(issues)
+          : "";
       await updateLiveOrder(orderId, {
         status: "failed",
         error: {
           code: "QUOTE_REJECTED",
-          message: "True Markets did not create an order for this quote.",
-          issues: quoted.placed.quote?.issues ?? null,
+          message: issueText
+            ? `True Markets rejected the quote: ${issueText}`
+            : "True Markets did not create an order for this quote.",
+          issues: issues ?? null,
         },
       });
       return (await requireRecord(orderId));
