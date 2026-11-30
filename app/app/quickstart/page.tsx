@@ -19,7 +19,14 @@ const MCP_JSON = `{
   }
 }`;
 
-const STEPS = [
+type Step = {
+  title: string;
+  body: string;
+  block?: string;
+  action?: { href: string; label: string };
+};
+
+const STEPS: Step[] = [
   {
     title: "Create your desk",
     body: "Sign in with an email code. Your paper account, guardrails and $100,000 of fake USD are created automatically.",
