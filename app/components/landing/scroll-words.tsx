@@ -61,13 +61,13 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
   return (
     <section
       ref={ref}
-      className={`relative flex h-[80vh] items-center overflow-hidden bg-[#0b0d10] ${className}`}
+      className={`relative flex h-[100svh] items-center overflow-hidden bg-[#0b0d10] ${className}`}
     >
       <div
-        className="mx-auto w-full max-w-3xl px-6"
+        className="mx-auto grid w-full max-w-6xl px-6"
         style={{ transform: `translate3d(0, ${offset.toFixed(2)}px, 0)` }}
       >
-        <p className="font-display text-[clamp(1rem,2.2vw,1.9rem)] font-medium leading-[1.5] tracking-[-0.01em] text-white">
+        <p className="max-w-2xl font-display text-[clamp(1rem,2.2vw,1.9rem)] font-medium leading-[1.5] tracking-[-0.01em] text-white">
           {words.map((word, i) => {
             const lit = clamp01((progress - i / total) * total * 1.35);
             return (
