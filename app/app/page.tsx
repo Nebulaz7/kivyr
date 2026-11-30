@@ -6,6 +6,8 @@ import { SiteNav } from "@/components/landing/site-nav";
 import { CopyCommand } from "@/components/landing/copy-command";
 import { LogoMarquee, LogoMarqueeFallback } from "@/components/landing/logo-marquee";
 import { Reveal } from "@/components/landing/reveal";
+import { PixelComputer } from "@/components/landing/pixel-computer";
+import { ScrollWords } from "@/components/landing/scroll-words";
 import { btnPrimary, btnGhost, btnOutlineDark, btnSmall } from "@/components/landing/styles";
 
 const API_BASE = "https://kivyr-api.nocturnemarkets.tech";
@@ -108,7 +110,9 @@ export default function Home() {
 
             {/* Visual slot. Animation comes later. */}
             <div className="hidden lg:block">
-              <div className="aspect-square w-full border border-line bg-surface" aria-hidden />
+              <div className="flex aspect-square w-full items-center justify-center border border-line bg-surface">
+                <PixelComputer className="w-3/5 text-ink" />
+              </div>
             </div>
           </div>
 
@@ -119,31 +123,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pitch, dark */}
-        <section className="bg-[#0b0d10] px-6 py-28 text-white">
-          <div className="mx-auto max-w-3xl">
-            <Reveal>
-              <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
-                The most expensive way to learn a strategy is with your own money.
-              </h2>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <p className="mt-7 text-base leading-relaxed text-white/70">
-                Backtests lie. They fill at prices you never got, on books that never emptied. Live
-                markets don&apos;t. So the honest test is the real one. Same prices, same liquidity,
-                same latency. Minus the part where a wrong call empties your account.
-              </p>
-            </Reveal>
-
-            <Reveal delay={160}>
-              <p className="mt-5 text-base leading-relaxed text-white/70">
-                Kivyr gives your agent a real desk and a fake balance: $100,000 of paper USD against
-                True Markets&apos; live feed. Every fill, fee and slippage is recorded. Your agent
-                learns the market at zero cost to you. And when a strategy finally proves itself,
-                the switch to real capital is one click, on your terms, inside your caps.
-              </p>
-            </Reveal>
+        {/* Pitch, dark, revealed word by word on scroll */}
+        <section className="bg-[#0b0d10] text-white">
+          <div className="mx-auto max-w-3xl px-6">
+            <ScrollWords
+              text="The most expensive way to learn a strategy is with your own money. Backtests lie. They fill at prices you never got, on books that never emptied. Live markets don't. So the honest test is the real one. Same prices, same liquidity, same latency. Minus the part where a wrong call empties your account. Kivyr gives your agent a real desk and a fake balance: $100,000 of paper USD against True Markets' live feed. Every fill, fee and slippage is recorded. Your agent learns the market at zero cost to you. And when a strategy finally proves itself, the switch to real capital is one click, on your terms, inside your caps."
+            />
           </div>
         </section>
 

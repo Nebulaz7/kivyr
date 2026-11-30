@@ -48,7 +48,14 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = path === "/" || path.startsWith("/login") || path.startsWith("/auth");
+  // Marketing and onboarding pages stay readable while signed out: the
+  // quickstart is what convinces a visitor to create an account at all.
+  const isPublic =
+    path === "/" ||
+    path.startsWith("/login") ||
+    path.startsWith("/auth") ||
+    path.startsWith("/quickstart") ||
+    path.startsWith("/marketplace");
 
   if (!user && !isPublic) {
     const redirect = request.nextUrl.clone();

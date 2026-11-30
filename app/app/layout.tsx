@@ -27,13 +27,13 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL("https://kivyr.vercel.app"),
   title: {
-    default: "Kivyr — Paper trade with your agent",
+    default: "Kivyr | Paper trade with your agent",
     template: "%s · Kivyr",
   },
   description: DESCRIPTION,
   applicationName: "Kivyr",
   openGraph: {
-    title: "Kivyr — Paper trade with your agent",
+    title: "Kivyr | Paper trade with your agent",
     description: DESCRIPTION,
     url: "/",
     siteName: "Kivyr",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kivyr — Paper trade with your agent",
+    title: "Kivyr | Paper trade with your agent",
     description: DESCRIPTION,
   },
 };
