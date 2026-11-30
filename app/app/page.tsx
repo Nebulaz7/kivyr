@@ -124,13 +124,7 @@ export default function Home() {
         </section>
 
         {/* Pitch, dark, revealed word by word on scroll */}
-        <section className="bg-[#0b0d10] text-white">
-          <div className="mx-auto max-w-3xl px-6">
-            <ScrollWords
-              text="The most expensive way to learn a strategy is with your own money. Backtests lie. They fill at prices you never got, on books that never emptied. Live markets don't. So the honest test is the real one. Same prices, same liquidity, same latency. Minus the part where a wrong call empties your account. Kivyr gives your agent a real desk and a fake balance: $100,000 of paper USD against True Markets' live feed. Every fill, fee and slippage is recorded. Your agent learns the market at zero cost to you. And when a strategy finally proves itself, the switch to real capital is one click, on your terms, inside your caps."
-            />
-          </div>
-        </section>
+        <ScrollWords text="The most expensive way to learn a strategy is with your own money. Backtests lie. They fill at prices you never got, on books that never emptied. Live markets don't. So the honest test is the real one. Same prices, same liquidity, same latency. Minus the part where a wrong call empties your account. Kivyr gives your agent a real desk and a fake balance: $100,000 of paper USD against True Markets' live feed. Every fill, fee and slippage is recorded. Your agent learns the market at zero cost to you. And when a strategy finally proves itself, the switch to real capital is one click, on your terms, inside your caps." />
 
         {/* How it works */}
         <section id="how" className="border-b border-line px-6 py-24">

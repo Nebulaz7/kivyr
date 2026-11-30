@@ -2,19 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
 /**
- * Reveals a passage one word at a time as the page scrolls.
+ * A full-bleed 80vh panel whose words light up one at a time as it crosses the
+ * viewport.
  *
- * The wrapper is taller than the viewport and the text is pinned inside it, so
- * scroll distance becomes reading time. Word opacity is a pure function of that
- * distance, which keeps it smooth without animating anything on a timer.
+ * Deliberately not sticky: the landing root sets `overflow-x: hidden`, which
+ * makes it a scroll container and silently breaks `position: sticky`, so a
+ * pinned panel scrolls away and clips its own text. Driving the reveal from the
+ * section's own bounding rect needs no pinning and no extra page height.
+ *
+ * The reveal window is shorter than the full pass, so the passage is already
+ * fully lit while the panel is still the focus of the screen.
  */
 export function ScrollWords({ text, className = "" }: { text: string; className?: string }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
+  const [offset, setOffset] = useState(0);
 
   useEffect(() => {
-    const node = wrapRef.current;
+    const node = ref.current;
     if (!node) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -26,9 +34,12 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
     const update = () => {
       frame = 0;
       const rect = node.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const next = span > 0 ? -rect.top / span : 1;
-      setProgress(Math.min(1, Math.max(0, next)));
+      const vh = window.innerHeight;
+      // 0 when the panel top reaches 88% of the viewport, 1 when it reaches
+      // 22%. Roughly two thirds of a screen of travel for the whole passage.
+      const t = clamp01((vh * 0.88 - rect.top) / (vh * 0.66));
+      setProgress(t);
+      setOffset((0.5 - t) * 44);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -45,24 +56,29 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
   }, []);
 
   const words = text.trim().split(/\s+/);
+  const total = words.length;
 
   return (
-    <div ref={wrapRef} className={`relative h-[240vh] ${className}`}>
-      <div className="sticky top-[10vh] flex h-[80vh] items-center">
-        <p className="font-display text-[clamp(1.35rem,2.5vw,2.15rem)] font-medium leading-[1.45] tracking-[-0.01em] text-white">
+    <section
+      ref={ref}
+      className={`relative flex h-[80vh] items-center overflow-hidden bg-[#0b0d10] ${className}`}
+    >
+      <div
+        className="mx-auto w-full max-w-3xl px-6"
+        style={{ transform: `translate3d(0, ${offset.toFixed(2)}px, 0)` }}
+      >
+        <p className="font-display text-[clamp(1rem,2.2vw,1.9rem)] font-medium leading-[1.5] tracking-[-0.01em] text-white">
           {words.map((word, i) => {
-            // Each word starts fading in when the passage is roughly at its
-            // position, and a word is fully lit after about two words' travel.
-            const local = Math.min(1, Math.max(0, (progress - i / words.length) * words.length * 1.5));
+            const lit = clamp01((progress - i / total) * total * 1.35);
             return (
-              <span key={`${word}-${i}`} style={{ opacity: 0.14 + local * 0.86 }}>
+              <span key={`${i}-${word}`} style={{ opacity: 0.16 + lit * 0.84 }}>
                 {word}
-                {i < words.length - 1 ? " " : ""}
+                {i < total - 1 ? " " : ""}
               </span>
             );
           })}
         </p>
       </div>
-    </div>
+    </section>
   );
 }
