@@ -66,7 +66,7 @@ function Arrow() {
 
 export default function Home() {
   return (
-    <div className="landing relative min-h-screen overflow-x-hidden bg-canvas text-ink">
+    <div className="landing relative min-h-screen overflow-x-clip bg-canvas text-ink">
       <SiteNav />
 
       <main>
@@ -123,8 +123,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pitch, dark, revealed word by word on scroll */}
-        <ScrollWords text="The most expensive way to learn a strategy is with your own money. Backtests lie. They fill at prices you never got, on books that never emptied. Live markets don't. So the honest test is the real one. Same prices, same liquidity, same latency. Minus the part where a wrong call empties your account. Kivyr gives your agent a real desk and a fake balance: $100,000 of paper USD against True Markets' live feed. Every fill, fee and slippage is recorded. Your agent learns the market at zero cost to you. And when a strategy finally proves itself, the switch to real capital is one click, on your terms, inside your caps." />
+        {/* Pitch, dark, pinned and revealed line by line */}
+        <ScrollWords
+          problem={[
+            "The most expensive way to learn a strategy is with your own money.",
+            "Backtests lie. They fill at prices you never got, on books that never emptied.",
+            "Live markets don't.",
+          ]}
+          answer={[
+            "So Kivyr gives your agent a real desk and a fake balance.",
+            "$100,000 of paper USD against the True Markets live feed.",
+            "Real prices, real fills, and every fee and slippage recorded.",
+            "Then one click to real capital, on your terms, inside your caps.",
+          ]}
+        />
 
         {/* How it works */}
         <section id="how" className="border-b border-line px-6 py-24">
