@@ -3,26 +3,14 @@ import { Button } from "@ui-sdk/react/button";
 import { CopyCommand } from "@/components/landing/copy-command";
 import { btnPrimary, btnGhost, btnSmall } from "@/components/landing/styles";
 
-const API_BASE = "https://kivyr-api.nocturnemarkets.tech";
-const CLI_COMMAND = `npx kivyr login --api ${API_BASE}`;
 const AGENT_GUIDE = "https://github.com/Nebulaz7/kivyr/blob/main/KIVYR_AGENT_GUIDE.md";
 
-const MCP_JSON = `{
-  "mcpServers": {
-    "kivyr": {
-      "type": "http",
-      "url": "${API_BASE}/mcp",
-      "headers": {
-        "Authorization": "Bearer <agent-token>"
-      }
-    }
-  }
-}`;
+const AGENT_PROMPT = `Read ${AGENT_GUIDE} and follow the instructions to connect Kivyr in the current agent.`;
 
 type Step = {
   title: string;
   body: string;
-  block?: string;
+  copy?: { text: string; label: string };
   action?: { href: string; label: string };
 };
 
@@ -33,9 +21,9 @@ const STEPS: Step[] = [
     action: { href: "/login", label: "Sign in" },
   },
   {
-    title: "Give Your Agent this prompt",
-    body: "Read https://github.com/Nebulaz7/kivyr/blob/main/KIVYR_AGENT_GUIDE.md and follow the instructions to connect Kivyr in the current agent.",
-    // block: MCP_JSON,
+    title: "Give your agent this prompt",
+    body: AGENT_PROMPT,
+    copy: { text: AGENT_PROMPT, label: "Copy prompt" },
   },
   {
     title: "Approve the code",
@@ -86,25 +74,20 @@ export default function QuickstartPage() {
                   <h2 className="font-display text-xl font-medium tracking-tight">{step.title}</h2>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{step.body}</p>
 
-                  {step.block ? (
-                    <div className="mt-4 border border-line bg-white">
-                      <div className="flex items-center justify-between border-b border-line px-3 py-2">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                          {step.block === MCP_JSON ? "mcp.json" : "terminal"}
-                        </span>
-                        <CopyCommand text={step.block} className={btnSmall} />
-                      </div>
-                      <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-ink/80">
-                        <code>{step.block}</code>
-                      </pre>
-                    </div>
-                  ) : null}
-
-                  {step.action ? (
-                    <div className="mt-4">
-                      <Button className={btnGhost} render={<Link href={step.action.href} />}>
-                        {step.action.label}
-                      </Button>
+                  {step.copy || step.action ? (
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      {step.action ? (
+                        <Button className={btnGhost} render={<Link href={step.action.href} />}>
+                          {step.action.label}
+                        </Button>
+                      ) : null}
+                      {step.copy ? (
+                        <CopyCommand
+                          text={step.copy.text}
+                          label={step.copy.label}
+                          className={btnSmall}
+                        />
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
