@@ -8,6 +8,8 @@ users.json
 .env.*
 !.env.example
 test_mcps/
+demo-video/
+frames/
 
 # generated: node database/bundle.mjs
 database/apply-all.sql
