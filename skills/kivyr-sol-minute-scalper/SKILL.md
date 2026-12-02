@@ -44,7 +44,8 @@ A deliberately simple strategy for demos and practice. It trades SOL once per mi
 ### If you hold SOL
 - Increase the hold counter by 1.
 - Compute change from entry: `(current - entry) / entry`.
-- Sell the full position with a market order if any of these is true:
+- Read the holding quantity for SOL from the `get_portfolio` result. Never guess it and never sell more than it reports.
+- Sell that exact quantity with a market order if any of these is true:
   - change is +0.15% or more (take profit)
   - change is -0.10% or less (stop loss)
   - hold counter has reached 5 (time exit)
@@ -57,7 +58,7 @@ Wait about 60 seconds before the next tick. If you have no way to wait, ask the 
 ## Ending
 
 When the session time is up, or the user says stop:
-1. If you still hold SOL, sell it with a market order.
+1. If you still hold SOL, sell the whole position using the quantity from `get_portfolio`.
 2. Call `end_session`.
 3. Call `get_session_report` and summarize in 3 to 5 lines: number of trades, win rate, final P&L, worst drawdown.
 4. Remind the user that paper results are optimistic, and that real trading adds slippage, fees, and latency.

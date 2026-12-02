@@ -126,7 +126,7 @@ export const SKILLS: Skill[] = [
           },
           {
             kind: "prose",
-            text: "With SOL held: increase the hold counter, compute the change from entry, and sell the full position with a market order if the change is +0.15% or more, the change is -0.10% or less, or the hold counter has reached 5. Otherwise do nothing this tick.",
+            text: "With SOL held: increase the hold counter, compute the change from entry, then sell the exact quantity reported by `get_portfolio` with a market order if the change is +0.15% or more, the change is -0.10% or less, or the hold counter has reached 5. Otherwise do nothing this tick.",
           },
         ],
       },
