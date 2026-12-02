@@ -1,5 +1,5 @@
 {
-  "name": "kivyr",
+  "name": "kivyr-monorepo",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.4.2",
@@ -8,7 +8,7 @@
     "dev:api": "pnpm --filter @kivyr/api dev",
     "dev:worker": "pnpm --filter @kivyr/api worker:dev",
     "worker:once": "pnpm --filter @kivyr/api worker:once",
-    "cli:build": "pnpm --filter @kivyr/cli build",
+    "cli:build": "pnpm --filter kivyr build",
     "db:bundle": "node database/bundle.mjs --with-seed",
     "test:engine": "pnpm --filter @kivyr/engine test",
     "typecheck": "pnpm -r typecheck",

@@ -17,7 +17,9 @@ export interface StoredConfig {
   email: string | null;
 }
 
-export const DEFAULT_API_URL = "http://localhost:8787";
+// Production by default: `npx kivyr login` has to work for someone who just
+// read the docs. Local development passes `--api http://localhost:8787`.
+export const DEFAULT_API_URL = "https://kivyr-api.nocturnemarkets.tech";
 
 const DIR = join(homedir(), ".kivyr");
 const FILE = join(DIR, "config.json");

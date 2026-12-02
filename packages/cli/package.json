@@ -1,7 +1,7 @@
 {
-  "name": "@kivyr/cli",
+  "name": "kivyr",
   "version": "0.1.0",
-  "description": "Paper trade with your agent. Go live when it works.",
+  "description": "Connect an MCP agent to a Kivyr paper-trading desk.",
   "type": "module",
   "bin": {
     "kivyr": "./dist/index.js"
@@ -16,9 +16,21 @@
     "agent"
   ],
   "license": "MIT",
+  "homepage": "https://kivyr.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nebulaz7/kivyr.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "commander": "^12.1.0"
